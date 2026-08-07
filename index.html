@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Palak Shah — CS @ Durham</title>
-<meta name="description" content="Palak Shah — Computer Science at Durham University. Quantum machine learning, reinforcement learning, and things built at 3am.">
+<meta name="description" content="Palak Shah — Computer Science at Durham University. Systems, AI control research, and quantum machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0c15'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23ff6bb3'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#0a0c15;
@@ -185,6 +186,7 @@ section{padding:56px 0}
 .pwin{background:var(--bg-deep);border:1px solid var(--panel-edge);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
 .pwin:hover{transform:translateY(-4px);box-shadow:0 14px 34px -14px rgba(255,107,179,.35)}
 .pwin-head{display:flex;align-items:center;gap:8px;background:var(--panel);border-bottom:1px solid var(--panel-edge);padding:8px 12px;font-size:12px;color:var(--ink-dim)}
+.pwin-head .rt{margin-left:auto;font-size:11px}
 .pwin-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
 .pwin h3{font-size:15px;font-weight:600}
 .pwin .award{color:var(--amber);font-size:12px;margin-top:2px}
@@ -192,9 +194,10 @@ section{padding:56px 0}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
 .stack span{font-size:11px;color:var(--cyan);border:1px solid rgba(95,242,224,.35);padding:1px 7px}
 
-/* skills */
+/* skills / info rows */
 .skillrow{margin-bottom:14px;font-size:14px}
 .skillrow .k{color:var(--pink)}
+.skillrow em{font-style:normal;color:var(--ink)}
 
 /* contact */
 .contact-term{background:var(--bg-deep);border:1px solid var(--panel-edge);border-radius:6px;padding:24px 26px}
@@ -254,11 +257,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="term">
       <div class="term-head">
         <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="term-title">palak@shah — zsh</span>
       </div>
       <div class="term-body" id="termBody">
         <div class="tline"><span class="ps1">palak:~$</span> <span class="cmd">whoami</span></div>
         <div class="hero-name">PALAK SHAH</div>
-        <div class="hero-sub">computer science @ durham university · class of 2027</div>
+        <div class="hero-sub">computer science @ durham · summer technology analyst @ morgan stanley · class of 2027</div>
         <div id="termHistory"></div>
         <div class="tinput-line" id="tinputLine">
           <span class="ps1">palak:~$</span>
@@ -269,20 +273,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 
   <section id="research">
-    <h2 class="sec-head">research.qml</h2>
-    <p class="sec-note">// how models reason — and where they break</p>
+    <h2 class="sec-head">research/</h2>
+    <p class="sec-note">// how systems &amp; models behave — and where they break</p>
     <div class="rgrid">
       <article class="rcard">
         <span class="tag pink">summer 2026</span>
-        <h3>Algoverse AI Research — inference-time compute &amp; RL on chain-of-thought</h3>
-        <p>Mentored research programme with Stanford/Berkeley researchers. Working on how reinforcement learning shapes chain-of-thought reasoning in large language models, targeting a submittable paper.</p>
-        <div class="meta">RL · LLM reasoning · in progress</div>
+        <h3>Algoverse AI Research — AI control</h3>
+        <p>Mentored programme run with Stanford and Berkeley researchers. Investigating AI control through controlled attack selection — owning a slice of the attack-scoring pipeline — and writing it up for a research conference.</p>
+        <div class="meta">AI safety · LLM evaluation · in progress</div>
       </article>
       <article class="rcard">
-        <span class="tag amber">summer 2025</span>
+        <span class="tag amber">2025 — present</span>
         <h3>Can quantum computing accelerate the progress of AI?</h3>
-        <p>Implemented and benchmarked classical vs. quantum models — SVMs with quantum kernels and variational circuits — in Qiskit on simulated backends, exploring hybrid quantum-classical optimisation.</p>
-        <div class="meta">Presented at QCTiP (Oxford) · BCS Colloquium (Bath) · BCUR (Glasgow)</div>
+        <p>Implemented and benchmarked classical and quantum models — SVMs with quantum kernels and variational circuits — in Qiskit on simulated backends, exploring hybrid quantum-classical optimisation.</p>
+        <div class="meta">Presented at QCTiP (Oxford) · BCS Colloquium (Bath) · accepted to BCUR (Glasgow)</div>
       </article>
     </div>
   </section>
@@ -293,13 +297,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <ul class="gitlog">
       <li class="commit">
         <span class="hash">commit a3f9d2c</span><span class="cdate">Jun 2026 — Aug 2026</span>
-        <h3>Morgan Stanley — <em>Technology Analyst, Markets</em></h3>
-        <p>Full-stack work on AI-enabled internal tooling for finance data — retrieval quality, evaluation, and guardrails alongside the application layer. Angular · TypeScript · Scala · Python · SQL.</p>
+        <h3>Morgan Stanley — <em>Summer Technology Analyst, Markets</em></h3>
+        <p>Building Controllers Companion, an internal tool that automates the books-to-records reconciliation behind monthly P&amp;L reporting for the repo and stock-loan desks. Wrote the data handling and application logic, and integrated an LLM chatbot that lets controllers query figures and draft commentary in plain English. React · TypeScript · Scala · Python · SQL.</p>
       </li>
       <li class="commit">
-        <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Nov 2025</span>
-        <h3>DurHack — <em>Sponsorship Liaison Officer</em></h3>
-        <p>Secured £50,000 in industry sponsorship for Durham's 600+ participant hackathon and managed relationships across corporate sponsors.</p>
+        <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Present</span>
+        <h3>DurHack — <em>Head of Sponsorship</em></h3>
+        <p>Secured £50,000 in industry sponsorship for Durham's 600+ participant hackathon and manage relationships across corporate sponsors.</p>
       </li>
       <li class="commit">
         <span class="hash">commit c58e21a</span><span class="cdate">Apr 2025</span>
@@ -309,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li class="commit">
         <span class="hash">commit 91d0b3e</span><span class="cdate">Aug 2024 — Sep 2024</span>
         <h3>Hale Wealth Management — <em>Software Engineer (part-time)</em></h3>
-        <p>Automated client-communication workflows, cutting projected print and postage costs by 50% and ~12,000 pages of paper a year.</p>
+        <p>Automated client-communication workflows, cutting projected print and postage costs by ~50% and paper use by ~12,000 pages a year.</p>
       </li>
       <li class="commit">
         <span class="hash">commit 2f4ac77</span><span class="cdate">Sep 2022 — May 2023</span>
@@ -321,10 +325,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section id="projects">
     <h2 class="sec-head">ls projects/</h2>
-    <p class="sec-note">// built fast, shipped anyway</p>
+    <p class="sec-note">// built to run fast, or built overnight</p>
     <div class="pgrid">
       <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span style="margin-left:auto"><a href="https://github.com/rmewse/DurHack-2024" rel="noopener">github.com/rmewse/durhack-2024</a></span></div>
+        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt" style="color:var(--amber)">in progress</span></div>
+        <div class="pwin-body">
+          <h3>Lock-Free SPSC Ring Buffer</h3>
+          <div class="award">C++20 · low-latency systems</div>
+          <p>Header-only, wait-free single-producer/single-consumer queue that hands messages between threads with no locks, allocation or syscalls on the hot path — the pattern between a market-data feed handler and a strategy thread. Working through the memory ordering, killing false sharing with cache-line padding, and benchmarking latency percentiles against a std::mutex + std::queue baseline.</p>
+          <div class="stack"><span>C++20</span><span>atomics</span><span>lock-free</span><span>benchmarking</span></div>
+        </div>
+      </article>
+      <article class="pwin">
+        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/Zene8/Basely-connect" rel="noopener">zene8/basely-connect</a></span></div>
+        <div class="pwin-body">
+          <h3>Basely Connect</h3>
+          <div class="award">IC Hacks 26</div>
+          <p>AI matching engine scoring company fit from a candidate's GitHub, CV and personal statement via GPT-4o semantic reasoning. Full-stack with GitHub OAuth, deployed on Vercel.</p>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>GPT-4o</span></div>
+        </div>
+      </article>
+      <article class="pwin">
+        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/rmewse/DurHack-2024" rel="noopener">rmewse/durhack-2024</a></span></div>
         <div class="pwin-body">
           <h3>Affirmasaurus</h3>
           <div class="award">★ 1st place · DurHack 2024 · 600+ competitors</div>
@@ -333,21 +355,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
       <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span style="margin-left:auto"><a href="https://github.com/pa06lak/Hack-Europe-2026" rel="noopener">github.com/pa06lak/hack-europe-2026</a></span></div>
+        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/COMP2281/softEng27" rel="noopener">COMP2281/softEng27</a></span></div>
+        <div class="pwin-body">
+          <h3>VR Education Tool</h3>
+          <div class="award">Durham COMP2281 · built for IBM</div>
+          <p>A VR headset app for IBM where you learn a task by doing it. Hand tracking lets you grab and interact with objects directly — no controllers — while guided anchors and callouts walk you through each step, with video playing in-headset for the explainer bits. I worked on the interaction and object mechanics as part of the team.</p>
+          <div class="stack"><span>Unity 6</span><span>C#</span><span>OpenXR</span><span>XR Toolkit</span><span>URP</span></div>
+        </div>
+      </article>
+      <article class="pwin">
+        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/pa06lak/Hack-Europe-2026" rel="noopener">pa06lak/hack-europe-2026</a></span></div>
         <div class="pwin-body">
           <h3>Orbit</h3>
           <div class="award">{Tech: Europe} London AI Hackathon · Attio track</div>
           <p>Voice-first real-estate lead engine: a buyer talks to a voice agent for 90 seconds and gets a WhatsApp with matched London listings plus a scheduled callback — no human in the loop. Built the n8n orchestration: trigger → rank → notify → log back to Attio.</p>
-          <div class="stack"><span>n8n</span><span>Attio</span><span>Gemini</span><span>Sling</span><span>TypeScript</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span style="margin-left:auto"><a href="https://github.com/Zene8/Basely-connect" rel="noopener">github.com/zene8/basely-connect</a></span></div>
-        <div class="pwin-body">
-          <h3>Basely Connect</h3>
-          <div class="award">IC Hacks 26</div>
-          <p>AI matching engine scoring company fit from a candidate's GitHub, CV and personal statement via GPT-4o semantic reasoning. Full-stack with GitHub OAuth, deployed on Vercel.</p>
-          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>GPT-4o</span></div>
+          <div class="stack"><span>n8n</span><span>Attio</span><span>Gemini</span><span>TypeScript</span></div>
         </div>
       </article>
     </div>
@@ -355,10 +377,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section>
     <h2 class="sec-head">stack.cfg</h2>
-    <div class="skillrow"><span class="k">languages :</span> Python · TypeScript · JavaScript · Scala · SQL · C</div>
-    <div class="skillrow"><span class="k">ml &amp; quantum :</span> PennyLane · Qiskit · PyTorch · scikit-learn · NumPy</div>
-    <div class="skillrow"><span class="k">web :</span> Next.js · Angular · React Native</div>
-    <div class="skillrow"><span class="k">elsewhere :</span> table tennis (Durham women's) · badminton</div>
+    <div class="skillrow"><span class="k">languages :</span> Python · C · C++ · TypeScript · JavaScript · Scala · SQL</div>
+    <div class="skillrow"><span class="k">ml &amp; quantum :</span> PyTorch · scikit-learn · NumPy · PennyLane · Qiskit · GPT-4o / LLMs</div>
+    <div class="skillrow"><span class="k">web :</span> Next.js · React / React Native · Node.js · PostgreSQL · Prisma</div>
+    <div class="skillrow"><span class="k">systems :</span> C++20 concurrency · lock-free structures · low-latency benchmarking</div>
+  </section>
+
+  <section>
+    <h2 class="sec-head">whoami --full</h2>
+    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, First Class (80%), 2024–2027</div>
+    <div class="skillrow"><span class="k">a-levels :</span> Maths A* · Further Maths A* · Physics A · Computer Science A · EPQ A*</div>
+    <div class="skillrow"><span class="k">honours :</span> SOF International Maths Olympiad Gold · Senior Maths Challenge Gold (UKMT) · SOF National Science Olympiad Gold, Distinction · DurHack 2024 winner</div>
+    <div class="skillrow"><span class="k">scholarships :</span> Y Combinator AI Startup School (SF) · Hackcon (NY) · Algoverse AI Research</div>
+    <div class="skillrow"><span class="k">elsewhere :</span> poker · table tennis (Durham women's) · badminton</div>
   </section>
 
   <section id="contact">
@@ -444,9 +475,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   const input = document.getElementById('tinput');
   const history = document.getElementById('termHistory');
 
-  function activateInput(){
-    inputLine.classList.add('on');
-  }
+  function activateInput(){ inputLine.classList.add('on'); }
 
   // ---- boot-typing effect ----
   if (reduced) {
@@ -469,7 +498,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           if (c >= full.length) { clearInterval(t); setTimeout(reveal, 160); }
         }, 42);
       } else {
-        setTimeout(reveal, n.classList.contains('hero-name') ? 420 : 260);
+        setTimeout(reveal, n.classList.contains('hero-name') ? 420 : 220);
       }
     }
     setTimeout(reveal, 250);
@@ -491,16 +520,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if (el) el.scrollIntoView(reduced ? {} : {behavior:'smooth'});
   }
   const commands = {
-    help(){ print('available commands:<br>&nbsp;&nbsp;<b>research</b> — current work in RL &amp; quantum ML<br>&nbsp;&nbsp;<b>work</b> — experience log<br>&nbsp;&nbsp;<b>projects</b> — things built &amp; shipped<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
-    research(){ print('opening research.qml …'); go('research'); },
+    help(){ print('available commands:<br>&nbsp;&nbsp;<b>research</b> — AI control &amp; quantum ML<br>&nbsp;&nbsp;<b>work</b> — experience log<br>&nbsp;&nbsp;<b>projects</b> — things built &amp; shipped<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
+    research(){ print('opening research/ …'); go('research'); },
     work(){ print('reading work.log …'); go('experience'); },
     projects(){ print('ls projects/ …'); go('projects'); },
     contact(){ print('running contact.sh …'); go('contact'); },
-    whoami(){ print('palak — cs @ durham. ships before the deadline does, occasionally sleeps.'); },
+    whoami(){ print('palak — cs @ durham, summer analyst @ morgan stanley. writes lock-free C++ and ships before the deadline does.'); },
     clear(){ history.innerHTML = ''; return true; },
     sudo(){ print('palak is not in the sudoers file. this incident will be reported.'); },
-    ls(){ print('research.qml&nbsp;&nbsp;work.log&nbsp;&nbsp;projects/&nbsp;&nbsp;contact.sh'); },
+    ls(){ print('research/&nbsp;&nbsp;work.log&nbsp;&nbsp;projects/&nbsp;&nbsp;stack.cfg&nbsp;&nbsp;contact.sh'); },
     pwd(){ print('/home/palak'); },
+    poker(){ print('all in.'); },
     exit(){ print('exit 0 — nice try, this terminal stays open.'); }
   };
   input.addEventListener('keydown', function(e){
@@ -518,7 +548,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     }
     input.scrollIntoView({block:'nearest'});
   });
-  // click anywhere on the terminal to focus the prompt
   body.addEventListener('click', function(e){
     if (inputLine.classList.contains('on') && window.getSelection().toString() === '') input.focus();
   });
