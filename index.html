@@ -232,8 +232,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="topbar">
     <div class="prompt-id">palak:<span class="path">~</span>$</div>
     <nav>
-      <a href="#research"><span>./</span>research</a>
       <a href="#experience"><span>./</span>work.log</a>
+      <a href="#research"><span>./</span>research</a>
       <a href="#projects"><span>./</span>projects</a>
       <a href="#contact"><span>./</span>contact.sh</a>
     </nav>
@@ -272,67 +272,67 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </div>
 
+  <section id="experience">
+    <h2 class="sec-head">git log --work</h2>
+    <p class="sec-note">// newest first</p>
+    <ul class="gitlog">
+      <li class="commit">
+        <span class="hash">commit a3f9d2c</span><span class="cdate">Jun 2026 — Aug 2026</span>
+        <h3>Morgan Stanley — <em>Summer Technology Analyst, Markets</em></h3>
+        <p>Building an internal tool that takes a slow, manual month-end accounting job off the controllers' hands. Controllers Companion automates the books-to-records reconciliation behind monthly P&amp;L reporting for the repo and stock-loan desks. I wrote the data handling and application logic, and added an LLM chatbot so controllers can query figures and draft commentary in plain English. React, TypeScript, Scala, Python, SQL.</p>
+      </li>
+      <li class="commit">
+        <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Present</span>
+        <h3>DurHack — <em>Head of Sponsorship</em></h3>
+        <p>Raised £50,000 in sponsorship for Durham's hackathon (600+ participants) and manage the relationships with the corporate sponsors.</p>
+      </li>
+      <li class="commit">
+        <span class="hash">commit c58e21a</span><span class="cdate">Apr 2025</span>
+        <h3>Barclays — <em>Spring Intern</em></h3>
+        <p>A week across the technology and markets divisions, with workshops and team projects on markets and fintech infrastructure.</p>
+      </li>
+      <li class="commit">
+        <span class="hash">commit 91d0b3e</span><span class="cdate">Aug 2024 — Sep 2024</span>
+        <h3>Hale Wealth Management — <em>Software Engineer (part-time)</em></h3>
+        <p>Automated the client-communication workflows, which cut projected print and postage costs by about half and saved roughly 12,000 pages of paper a year.</p>
+      </li>
+      <li class="commit">
+        <span class="hash">commit 2f4ac77</span><span class="cdate">Sep 2022 — May 2023</span>
+        <h3>Smart Dental Care — <em>Junior Software Engineer</em></h3>
+        <p>Built a PDF-to-CSV extraction tool that saves about £12,000 a year, and developed and deployed a multi-site website serving 30 practices.</p>
+      </li>
+    </ul>
+  </section>
+
   <section id="research">
     <h2 class="sec-head">research/</h2>
-    <p class="sec-note">// how systems &amp; models behave — and where they break</p>
+    <p class="sec-note">// what i'm currently working on</p>
     <div class="rgrid">
       <article class="rcard">
         <span class="tag pink">summer 2026</span>
         <h3>Algoverse AI Research — AI control</h3>
-        <p>Mentored programme run with Stanford and Berkeley researchers. Investigating AI control through controlled attack selection — owning a slice of the attack-scoring pipeline — and writing it up for a research conference.</p>
+        <p>A mentored research programme with Stanford and Berkeley researchers. I'm working on AI control: how to catch a model's harmful actions before they do any damage. My part is the attack-scoring pipeline, and we're writing the results up for a conference.</p>
         <div class="meta">AI safety · LLM evaluation · in progress</div>
       </article>
       <article class="rcard">
         <span class="tag amber">2025 — present</span>
         <h3>Can quantum computing accelerate the progress of AI?</h3>
-        <p>Implemented and benchmarked classical and quantum models — SVMs with quantum kernels and variational circuits — in Qiskit on simulated backends, exploring hybrid quantum-classical optimisation.</p>
+        <p>Testing whether quantum computing can actually speed up machine learning, or whether the promise is still mostly hype. I built and benchmarked classical and quantum models in Qiskit, running SVMs with quantum kernels and variational circuits on simulated backends, to see whether the quantum versions buy you anything on small datasets.</p>
         <div class="meta">Presented at QCTiP (Oxford) · BCS Colloquium (Bath) · accepted to BCUR (Glasgow)</div>
       </article>
     </div>
   </section>
 
-  <section id="experience">
-    <h2 class="sec-head">git log --work</h2>
-    <p class="sec-note">// commit history, newest first</p>
-    <ul class="gitlog">
-      <li class="commit">
-        <span class="hash">commit a3f9d2c</span><span class="cdate">Jun 2026 — Aug 2026</span>
-        <h3>Morgan Stanley — <em>Summer Technology Analyst, Markets</em></h3>
-        <p>Building Controllers Companion, an internal tool that automates the books-to-records reconciliation behind monthly P&amp;L reporting for the repo and stock-loan desks. Wrote the data handling and application logic, and integrated an LLM chatbot that lets controllers query figures and draft commentary in plain English. React · TypeScript · Scala · Python · SQL.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Present</span>
-        <h3>DurHack — <em>Head of Sponsorship</em></h3>
-        <p>Secured £50,000 in industry sponsorship for Durham's 600+ participant hackathon and manage relationships across corporate sponsors.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit c58e21a</span><span class="cdate">Apr 2025</span>
-        <h3>Barclays — <em>Spring Intern</em></h3>
-        <p>Financial markets and fintech infrastructure through workshops and team projects across technology and markets divisions.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 91d0b3e</span><span class="cdate">Aug 2024 — Sep 2024</span>
-        <h3>Hale Wealth Management — <em>Software Engineer (part-time)</em></h3>
-        <p>Automated client-communication workflows, cutting projected print and postage costs by ~50% and paper use by ~12,000 pages a year.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 2f4ac77</span><span class="cdate">Sep 2022 — May 2023</span>
-        <h3>Smart Dental Care — <em>Junior Software Engineer</em></h3>
-        <p>Built a PDF→CSV extraction tool saving ~£12,000 a year; developed and deployed a multi-site website supporting 30 practices.</p>
-      </li>
-    </ul>
-  </section>
-
   <section id="projects">
     <h2 class="sec-head">ls projects/</h2>
-    <p class="sec-note">// built to run fast, or built overnight</p>
+    <p class="sec-note">// a few things i've built</p>
     <div class="pgrid">
       <article class="pwin">
         <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt" style="color:var(--amber)">in progress</span></div>
         <div class="pwin-body">
           <h3>Lock-Free SPSC Ring Buffer</h3>
           <div class="award">C++20 · low-latency systems</div>
-          <p>Header-only, wait-free single-producer/single-consumer queue that hands messages between threads with no locks, allocation or syscalls on the hot path — the pattern between a market-data feed handler and a strategy thread. Working through the memory ordering, killing false sharing with cache-line padding, and benchmarking latency percentiles against a std::mutex + std::queue baseline.</p>
+          <p>A way to hand data between two threads about as fast as a computer physically can, the sort of part a trading system uses to move market data without ever pausing. Under the hood it's a header-only, wait-free single-producer/single-consumer queue with no locks, allocation or syscalls on the hot path. I'm working through the memory ordering, padding out false sharing, and benchmarking the latency percentiles against a std::mutex + std::queue baseline.</p>
           <div class="stack"><span>C++20</span><span>atomics</span><span>lock-free</span><span>benchmarking</span></div>
         </div>
       </article>
@@ -341,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Basely Connect</h3>
           <div class="award">IC Hacks 26</div>
-          <p>AI matching engine scoring company fit from a candidate's GitHub, CV and personal statement via GPT-4o semantic reasoning. Full-stack with GitHub OAuth, deployed on Vercel.</p>
+          <p>An AI matching engine that scores how well a candidate fits a company, reading their GitHub, CV and personal statement with GPT-4o. Full-stack build with GitHub OAuth, deployed on Vercel.</p>
           <div class="stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>GPT-4o</span></div>
         </div>
       </article>
@@ -350,7 +350,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Affirmasaurus</h3>
           <div class="award">★ 1st place · DurHack 2024 · 600+ competitors</div>
-          <p>Mental-health AI application built in 24 hours: facial recognition to engage users, movement tracking feeding a personality quiz, and an analysis engine generating personalised responses.</p>
+          <p>A mental-health app we built in 24 hours. It uses facial recognition to pull the user in, movement tracking that feeds into a personality quiz, and an engine that generates a personalised response from the results.</p>
           <div class="stack"><span>Python</span><span>Computer Vision</span><span>24h build</span></div>
         </div>
       </article>
@@ -359,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>VR Education Tool</h3>
           <div class="award">Durham COMP2281 · built for IBM</div>
-          <p>A VR headset app for IBM where you learn a task by doing it. Hand tracking lets you grab and interact with objects directly — no controllers — while guided anchors and callouts walk you through each step, with video playing in-headset for the explainer bits. I worked on the interaction and object mechanics as part of the team.</p>
+          <p>A VR headset app for IBM where you learn a task by doing it. Hand tracking lets you grab and handle objects directly instead of using controllers, and guided anchors and callouts walk you through each step, with video playing in the headset for the explainer parts. I worked on the interaction and object mechanics.</p>
           <div class="stack"><span>Unity 6</span><span>C#</span><span>OpenXR</span><span>XR Toolkit</span><span>URP</span></div>
         </div>
       </article>
@@ -368,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Orbit</h3>
           <div class="award">{Tech: Europe} London AI Hackathon · Attio track</div>
-          <p>Voice-first real-estate lead engine: a buyer talks to a voice agent for 90 seconds and gets a WhatsApp with matched London listings plus a scheduled callback — no human in the loop. Built the n8n orchestration: trigger → rank → notify → log back to Attio.</p>
+          <p>A voice-first lead engine for real estate. A buyer talks to a voice agent for about 90 seconds and gets a WhatsApp back with matched London listings and a scheduled callback, with nobody stepping in manually. I built the n8n orchestration that triggers, ranks, notifies and logs everything back to Attio.</p>
           <div class="stack"><span>n8n</span><span>Attio</span><span>Gemini</span><span>TypeScript</span></div>
         </div>
       </article>
@@ -377,7 +377,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Stock Market Modelling</h3>
           <div class="award">A-level Computer Science project · 70/70</div>
-          <p>A Python app that predicts stock prices. It scrapes live market data off the web, cleans and stores it, trains a model on the history, and hands back predictions through a simple interface. My first proper end-to-end build — scraping, data handling, ML and UI all wired together.</p>
+          <p>A Python app that predicts stock prices. It scrapes live market data, cleans and stores it, trains a model on the history, and returns predictions through a simple interface. This was my first proper end-to-end build, with the scraping, data handling, ML and interface all wired together.</p>
           <div class="stack"><span>Python</span><span>scikit-learn</span><span>web scraping</span><span>SQLite</span></div>
         </div>
       </article>
@@ -386,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Rock Paper Scissors Neural Network</h3>
           <div class="award">from-scratch ML</div>
-          <p>A neural network that recognises rock, paper and scissors hand gestures from images — built to get my hands dirty with training a classifier end to end rather than reaching for a library that does it for me.</p>
+          <p>A neural network that recognises rock, paper and scissors hand gestures from images. I built it to actually train a classifier end to end myself instead of leaning on a library that does it for me.</p>
           <div class="stack"><span>Python</span><span>neural network</span><span>computer vision</span></div>
         </div>
       </article>
@@ -403,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section>
     <h2 class="sec-head">whoami --full</h2>
-    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, First Class (80%), 2024–2027</div>
+    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, First Class, 2024–2027</div>
     <div class="skillrow"><span class="k">a-levels :</span> Maths A* · Further Maths A* · Physics A · Computer Science A · EPQ A*</div>
     <div class="skillrow"><span class="k">honours :</span> SOF International Maths Olympiad Gold · Senior Maths Challenge Gold (UKMT) · SOF National Science Olympiad Gold, Distinction · DurHack 2024 winner</div>
     <div class="skillrow"><span class="k">scholarships :</span> Y Combinator AI Startup School (SF) · Hackcon (NY) · Algoverse AI Research</div>
@@ -538,12 +538,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if (el) el.scrollIntoView(reduced ? {} : {behavior:'smooth'});
   }
   const commands = {
-    help(){ print('available commands:<br>&nbsp;&nbsp;<b>research</b> — AI control &amp; quantum ML<br>&nbsp;&nbsp;<b>work</b> — experience log<br>&nbsp;&nbsp;<b>projects</b> — things built &amp; shipped<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
+    help(){ print('available commands:<br>&nbsp;&nbsp;<b>work</b> — where i\'ve worked<br>&nbsp;&nbsp;<b>research</b> — AI control &amp; quantum ML<br>&nbsp;&nbsp;<b>projects</b> — things i\'ve built<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
     research(){ print('opening research/ …'); go('research'); },
     work(){ print('reading work.log …'); go('experience'); },
     projects(){ print('ls projects/ …'); go('projects'); },
     contact(){ print('running contact.sh …'); go('contact'); },
-    whoami(){ print('palak — cs @ durham, summer analyst @ morgan stanley. writes lock-free C++ and ships before the deadline does.'); },
+    whoami(){ print('palak — cs student at durham, summer tech analyst at morgan stanley. i like low-latency systems and ai safety.'); },
     clear(){ history.innerHTML = ''; return true; },
     sudo(){ print('palak is not in the sudoers file. this incident will be reported.'); },
     ls(){ print('research/&nbsp;&nbsp;work.log&nbsp;&nbsp;projects/&nbsp;&nbsp;stack.cfg&nbsp;&nbsp;contact.sh'); },
