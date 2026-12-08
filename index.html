@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Palak Shah — CS @ Durham</title>
-<meta name="description" content="Palak Shah — Computer Science at Durham University. Systems, AI control research, and quantum machine learning.">
+<meta name="description" content="Palak Shah — final-year Computer Science at Durham University. AI oversight and safety research, quantum machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -232,8 +232,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="topbar">
     <div class="prompt-id">palak:<span class="path">~</span>$</div>
     <nav>
-      <a href="#experience"><span>./</span>work.log</a>
       <a href="#research"><span>./</span>research</a>
+      <a href="#experience"><span>./</span>work.log</a>
       <a href="#projects"><span>./</span>projects</a>
       <a href="#contact"><span>./</span>contact.sh</a>
     </nav>
@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="term-body" id="termBody">
         <div class="tline"><span class="ps1">palak:~$</span> <span class="cmd">whoami</span></div>
         <div class="hero-name">PALAK SHAH</div>
-        <div class="hero-sub">computer science @ durham · summer technology analyst @ morgan stanley · class of 2027</div>
+        <div class="hero-sub">final-year computer science @ durham · ai oversight &amp; safety research · class of 2027</div>
         <div id="termHistory"></div>
         <div class="tinput-line" id="tinputLine">
           <span class="ps1">palak:~$</span>
@@ -272,6 +272,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </div>
 
+  <section id="research">
+    <h2 class="sec-head">research/</h2>
+    <p class="sec-note">// ai safety, mostly oversight</p>
+    <div class="rgrid">
+      <article class="rcard">
+        <span class="tag pink">summer 2026 — present</span>
+        <h3>Algoverse AI Research — AI control &amp; oversight</h3>
+        <p>A mentored research programme with Stanford and Berkeley researchers, on AI control: keeping an untrusted model safe when the only thing you have to check its work is a weaker, trusted one. I built a property-based "wall decomposition" tool. When a test misses sabotaged code, it works out which of two things happened: the test never hit the trigger input, or the spec never pinned the behaviour down so there was nothing to catch. What I keep coming back to is that oversight with no ground truth to check against has a structural ceiling.</p>
+        <div class="meta">Second author on "Weak Testing Complements Monitoring of Untrusted Code", under review at an AAAI-27 workshop · AI safety · LLM evaluation</div>
+      </article>
+      <article class="rcard">
+        <span class="tag">2026 — present</span>
+        <h3>Final-year dissertation — scaling quantum machine learning</h3>
+        <p>My individual project, supervised by Dr Thiru Vasantam. As quantum circuits get bigger they hit "barren plateaus" where training basically stalls, so instead of training the circuit's rotation angles directly, I have a classical neural network generate them. The questions I'm chasing are whether it stays trainable as it scales, and whether the quantum part is actually earning its place.</p>
+        <div class="meta">Quantum ML · PennyLane · in progress</div>
+      </article>
+      <article class="rcard">
+        <span class="tag amber">2025 — 2026</span>
+        <h3>Can quantum computing accelerate the progress of AI?</h3>
+        <p>A project with Dr Sue Black comparing classical and quantum models. I benchmarked support-vector machines with quantum kernels on the Iris dataset to see whether the quantum versions actually buy you anything on small data. Mostly they didn't, which turned out to be the interesting part.</p>
+        <div class="meta">Presented at QCTiP (Oxford) and the BCSWomen Lovelace Colloquium (poster finalist) · accepted at BCUR and ICUR</div>
+      </article>
+    </div>
+  </section>
+
   <section id="experience">
     <h2 class="sec-head">git log --work</h2>
     <p class="sec-note">// newest first</p>
@@ -279,12 +304,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li class="commit">
         <span class="hash">commit a3f9d2c</span><span class="cdate">Jun 2026 — Aug 2026</span>
         <h3>Morgan Stanley — <em>Summer Technology Analyst, Markets</em></h3>
-        <p>Building an internal tool that takes a slow, manual month-end accounting job off the controllers' hands. Controllers Companion automates the books-to-records reconciliation behind monthly P&amp;L reporting for the repo and stock-loan desks. I wrote the data handling and application logic, and added an LLM chatbot so controllers can query figures and draft commentary in plain English. React, TypeScript, Scala, Python, SQL.</p>
+        <p>Built Controllers Companion end to end, a proof-of-concept tool that automates the month-end books-to-records reconciliation behind P&amp;L reporting for the repo and stock-loan desks. I wrote the data handling and the app logic, and added an LLM chatbot so controllers could pull figures and draft commentary in plain English. Demoed it to the controllers and the wider division. React, TypeScript, Scala, Python, SQL.</p>
       </li>
       <li class="commit">
         <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Present</span>
         <h3>DurHack — <em>Head of Sponsorship</em></h3>
-        <p>Raised £50,000 in sponsorship for Durham's hackathon (600+ participants) and manage the relationships with the corporate sponsors.</p>
+        <p>Raised £60,000 in sponsorship for Durham's 600+ participant hackathon as Head of Sponsorship, and manage the relationships with the corporate sponsors.</p>
       </li>
       <li class="commit">
         <span class="hash">commit c58e21a</span><span class="cdate">Apr 2025</span>
@@ -304,25 +329,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </ul>
   </section>
 
-  <section id="research">
-    <h2 class="sec-head">research/</h2>
-    <p class="sec-note">// what i'm currently working on</p>
-    <div class="rgrid">
-      <article class="rcard">
-        <span class="tag pink">summer 2026</span>
-        <h3>Algoverse AI Research — AI control</h3>
-        <p>A mentored research programme with Stanford and Berkeley researchers. I'm working on AI control: how to catch a model's harmful actions before they do any damage. My part is the attack-scoring pipeline, and we're writing the results up for a conference.</p>
-        <div class="meta">AI safety · LLM evaluation · in progress</div>
-      </article>
-      <article class="rcard">
-        <span class="tag amber">2025 — present</span>
-        <h3>Can quantum computing accelerate the progress of AI?</h3>
-        <p>Testing whether quantum computing can actually speed up machine learning, or whether the promise is still mostly hype. I built and benchmarked classical and quantum models in Qiskit, running SVMs with quantum kernels and variational circuits on simulated backends, to see whether the quantum versions buy you anything on small datasets.</p>
-        <div class="meta">Presented at QCTiP (Oxford) · BCS Colloquium (Bath) · accepted to BCUR (Glasgow)</div>
-      </article>
-    </div>
-  </section>
-
   <section id="projects">
     <h2 class="sec-head">ls projects/</h2>
     <p class="sec-note">// a few things i've built</p>
@@ -332,7 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="pwin-body">
           <h3>Lock-Free SPSC Ring Buffer</h3>
           <div class="award">C++20 · low-latency systems</div>
-          <p>A way to hand data between two threads about as fast as a computer physically can, the sort of part a trading system uses to move market data without ever pausing. Under the hood it's a header-only, wait-free single-producer/single-consumer queue with no locks, allocation or syscalls on the hot path. I'm working through the memory ordering, padding out false sharing, and benchmarking the latency percentiles against a std::mutex + std::queue baseline.</p>
+          <p>A way to pass data between two threads about as fast as the hardware allows, the kind of thing a trading system uses to move market data without stalling. It's a header-only, wait-free single-producer/single-consumer queue with no locks, allocation or syscalls on the hot path. I'm still working through the memory ordering, padding out false sharing, and benchmarking the latency percentiles against a std::mutex + std::queue baseline.</p>
           <div class="stack"><span>C++20</span><span>atomics</span><span>lock-free</span><span>benchmarking</span></div>
         </div>
       </article>
@@ -403,10 +409,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <section>
     <h2 class="sec-head">whoami --full</h2>
-    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, First Class, 2024–2027</div>
+    <div class="skillrow"><span class="k">focus :</span> AI safety, mostly oversight: reference-free evaluation of untrusted models</div>
+    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, on track for a First, 2024–2027</div>
     <div class="skillrow"><span class="k">a-levels :</span> Maths A* · Further Maths A* · Physics A · Computer Science A · EPQ A*</div>
     <div class="skillrow"><span class="k">honours :</span> SOF International Maths Olympiad Gold · Senior Maths Challenge Gold (UKMT) · SOF National Science Olympiad Gold, Distinction · DurHack 2024 winner</div>
-    <div class="skillrow"><span class="k">scholarships :</span> Y Combinator AI Startup School (SF) · Hackcon (NY) · Algoverse AI Research</div>
+    <div class="skillrow"><span class="k">awards :</span> Y Combinator AI Startup School scholarship · MLH Hackcon scholarship · Grey College QCTiP award · Algoverse AI Research</div>
     <div class="skillrow"><span class="k">elsewhere :</span> poker · table tennis (Durham women's) · badminton</div>
   </section>
 
@@ -538,12 +545,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if (el) el.scrollIntoView(reduced ? {} : {behavior:'smooth'});
   }
   const commands = {
-    help(){ print('available commands:<br>&nbsp;&nbsp;<b>work</b> — where i\'ve worked<br>&nbsp;&nbsp;<b>research</b> — AI control &amp; quantum ML<br>&nbsp;&nbsp;<b>projects</b> — things i\'ve built<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
+    help(){ print('available commands:<br>&nbsp;&nbsp;<b>research</b> — AI oversight, safety &amp; quantum ML<br>&nbsp;&nbsp;<b>work</b> — where i\'ve worked<br>&nbsp;&nbsp;<b>projects</b> — things i\'ve built<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
     research(){ print('opening research/ …'); go('research'); },
     work(){ print('reading work.log …'); go('experience'); },
     projects(){ print('ls projects/ …'); go('projects'); },
     contact(){ print('running contact.sh …'); go('contact'); },
-    whoami(){ print('palak — cs student at durham, summer tech analyst at morgan stanley. i like low-latency systems and ai safety.'); },
+    whoami(){ print('palak, final-year cs at durham. i work on ai oversight and safety: can we catch a model\'s harmful actions when we can\'t check its work against a ground truth?'); },
     clear(){ history.innerHTML = ''; return true; },
     sudo(){ print('palak is not in the sudoers file. this incident will be reported.'); },
     ls(){ print('research/&nbsp;&nbsp;work.log&nbsp;&nbsp;projects/&nbsp;&nbsp;stack.cfg&nbsp;&nbsp;contact.sh'); },
