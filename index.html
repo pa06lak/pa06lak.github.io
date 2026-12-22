@@ -3,579 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Palak Shah — CS @ Durham</title>
-<meta name="description" content="Palak Shah — final-year Computer Science at Durham University. AI oversight and safety research, quantum machine learning.">
+<title>Palak Shah | CS @ Durham</title>
+<meta name="description" content="Palak Shah, final-year Computer Science at Durham University. AI oversight and safety research, quantum machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0c15'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23ff6bb3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='5' y='3' width='6' height='10' fill='%23f8b0b0'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0a0c15;
-  --bg-deep:#060810;
-  --panel:#10131f;
-  --panel-edge:#242b40;
-  --ink:#d3d8ea;
-  --ink-dim:#828aa5;
-  --pink:#ff6bb3;
-  --cyan:#5ff2e0;
-  --amber:#ffc86b;
-  --green:#7df29a;
-  --violet:#8fa0ff;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --pixel:'VT323',monospace;
+  --bg:#000;--fg:#bababa;--dim:#8c8c8c;
+  --green:#94d883;--yellow:#c9c748;--salmon:#e2aaa1;--pink:#dda1e1;--lav:#afb7ea;--cursor:#f4b7b5;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{background:var(--bg);color-scheme:dark}
 body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--mono);
-  font-size:15px;
-  line-height:1.65;
-  overflow-x:hidden;
+  background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;padding:10px 14px 0;
+  font:400 16px/1.5 'Fira Code',Menlo,Consolas,monospace;font-variant-ligatures:none;
 }
-::selection{background:var(--pink);color:var(--bg-deep)}
+::selection{background:var(--cursor);color:#000}
+.green{color:var(--green)}.yellow{color:var(--yellow)}.salmon{color:var(--salmon)}.pink{color:var(--pink)}.lav{color:var(--lav)}
+a{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:var(--cursor)}
+:focus-visible{outline:1px solid var(--cursor);outline-offset:3px}
 
-/* ---- CRT scanlines + vignette ---- */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.14) 2px 4px);
-  mix-blend-mode:multiply;
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:51;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(2,3,8,.6) 100%);
-}
+/* city, drawn in text */
+.city{font:inherit;font-size:14px;line-height:1.15;white-space:pre;overflow:hidden;margin:0 -14px 1em;user-select:none}
+.city i{font-style:normal}
+.far{color:#2f3452}.far2{color:#6b5560}.dim{color:#5c5c5c}.moon{color:#e9e6f2}.lit{color:#ffe08a}.cur{color:var(--cursor)}
+.city .b{opacity:.62}.city .b2{opacity:.38}
+.tw{animation:tw 5s steps(1) infinite}
+.d1{animation-delay:-1s}.d2{animation-delay:-2.1s}.d3{animation-delay:-3.3s}.d4{animation-delay:-4.2s}
+@keyframes tw{0%,100%{opacity:1}55%{opacity:.15}80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+.info{margin-bottom:1.5em}
+html:not(.js) #mem{display:none}
+.info h1{font:inherit;color:var(--green)}
 
-a{color:var(--cyan);text-decoration:none}
-a:hover{color:var(--pink)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* command output */
+.out{margin:0 0 1.5em;max-width:86ch}
+.echo{scroll-margin-top:10px}
+.err{margin-bottom:1.5em}
+h2{font:inherit;color:var(--green);margin-bottom:.75em}
+.entry{margin-bottom:.35em}
+.entry[open]{margin-bottom:1.25em}
+.entry summary{list-style:none;cursor:pointer;padding-left:2ch;text-indent:-2ch}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary::before{content:"+ ";color:var(--cursor)}
+.entry[open] summary::before{content:"- "}
+.entry summary:hover .t{text-decoration:underline;text-underline-offset:3px}
+.t{color:var(--salmon)}
+.when{color:var(--dim)}
+.body{padding:.25em 0 0 2ch}
+.meta{color:var(--lav);margin-top:.35em}
+.row .k{color:var(--yellow)}
 
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+main{padding-bottom:45vh}
 
-/* ---- top bar: editor tabs ---- */
-header{
-  position:sticky;top:0;z-index:40;
-  background:rgba(14,11,30,.92);
-  border-bottom:1px solid var(--panel-edge);
-  backdrop-filter:blur(6px);
+/* prompt */
+.menu{display:flex;flex-wrap:wrap;gap:0 2ch;margin-bottom:.25em}
+.menu button{font:inherit;color:var(--pink);background:none;border:0;cursor:pointer;padding:2px 0}
+.menu button:hover{color:#000;background:var(--cursor)}
+.prompt{display:flex}
+.field{position:relative;isolation:isolate;flex:1;height:1.5em}
+.field input{
+  position:absolute;inset:0;width:100%;font:inherit;font-variant-ligatures:none;color:var(--fg);
+  background:none;border:0;outline:0;caret-color:transparent;
 }
-.topbar{display:flex;align-items:center;gap:0;max-width:960px;margin:0 auto;padding:0 24px;overflow-x:auto}
-.prompt-id{
-  font-family:var(--pixel);font-size:22px;color:var(--green);
-  padding:12px 18px 12px 0;white-space:nowrap;
-}
-.prompt-id .path{color:var(--violet)}
-nav{display:flex}
-nav a{
-  display:block;padding:14px 14px;font-size:13px;color:var(--ink-dim);
-  border-left:1px solid var(--panel-edge);white-space:nowrap;
-}
-nav a:hover{color:var(--cyan);background:rgba(95,242,224,.06)}
-nav a span{color:var(--pink)}
+.block{position:absolute;top:0;left:0;width:1ch;height:1.5em;border:1px solid var(--cursor);pointer-events:none;z-index:-1}
+.field:focus-within .block{background:var(--cursor);}
+.js #store,html:not(.js) #ui{display:none}
 
-/* ---- hero terminal ---- */
-.hero{position:relative;padding:88px 0 56px}
-.sky{
-  position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
-  width:100vw;z-index:-1;overflow:hidden;
-  background:linear-gradient(to bottom,#04050c 0%,#090d1a 45%,#0f1730 75%,#1a2140 100%);
-  border-bottom:1px solid var(--panel-edge);
-}
-.sky::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:45%;
-  background:radial-gradient(ellipse at 50% 100%,rgba(255,150,90,.14),transparent 62%);
-}
-.sky .moon{
-  position:absolute;top:14%;right:12%;
-  width:62px;height:62px;background:#e9e6f2;
-  box-shadow:0 0 34px 8px rgba(220,224,255,.35),inset -10px -8px 0 #c9c4dd;
-  clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
-}
-.sky .star{position:absolute;width:3px;height:3px;background:#efeaff;opacity:.7;animation:twinkle 3.2s ease-in-out infinite}
-.sky .star:nth-child(odd){animation-delay:1.6s}
-@keyframes twinkle{0%,100%{opacity:.75}50%{opacity:.15}}
-.sky .cloud{position:absolute;height:6px;background:rgba(140,152,196,.14);box-shadow:12px -6px 0 rgba(140,152,196,.11),-16px 6px 0 rgba(140,152,196,.09)}
-.term{
-  background:var(--bg-deep);
-  border:1px solid var(--panel-edge);
-  border-radius:8px;
-  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 60px -20px rgba(157,140,255,.25),0 0 42px -12px rgba(255,107,179,.18);
-  overflow:hidden;
-}
-.term-head{
-  display:flex;align-items:center;gap:8px;
-  background:var(--panel);border-bottom:1px solid var(--panel-edge);
-  padding:10px 14px;font-size:12px;color:var(--ink-dim);
-}
-.dot{width:10px;height:10px;border-radius:0}
-.dot.r{background:var(--pink)}.dot.y{background:var(--amber)}.dot.g{background:var(--green)}
-.term-title{margin-left:auto;letter-spacing:.08em}
-.term-body{padding:26px 26px 30px;min-height:170px}
-.tline{white-space:pre-wrap;word-break:break-word}
-.tline .ps1{color:var(--green)}
-.tline .cmd{color:var(--ink)}
-.out{color:var(--ink-dim)}
-.out b{color:var(--ink);font-weight:600}
-.hero-name{
-  font-family:var(--pixel);
-  font-size:clamp(44px,9vw,84px);
-  line-height:.95;
-  color:var(--ink);
-  text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(95,242,224,.35);
-  margin:10px 0 6px;
-}
-.hero-sub{color:var(--cyan);font-size:15px;margin-bottom:14px}
-.cursor{display:inline-block;width:9px;height:18px;background:var(--green);vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* live terminal input */
-.tinput-line{display:none;align-items:baseline;gap:8px;margin-top:14px}
-.tinput-line.on{display:flex}
-.tinput{
-  flex:1;background:transparent;border:none;color:var(--ink);
-  font-family:var(--mono);font-size:15px;caret-color:var(--green);
-}
-.tinput:focus{outline:none}
-
-/* ---- sections ---- */
-section{padding:56px 0}
-.sec-head{
-  font-family:var(--pixel);font-size:34px;letter-spacing:.02em;
-  color:var(--amber);margin-bottom:6px;
-  text-shadow:0 0 14px rgba(255,150,120,.35);
-}
-.sec-head::before{content:"> ";color:var(--green)}
-.sec-note{color:var(--ink-dim);font-size:13px;margin-bottom:28px}
-
-/* research cards */
-.rgrid{display:grid;gap:18px}
-.rcard{
-  background:var(--panel);border:1px solid var(--panel-edge);border-radius:6px;
-  padding:22px 24px;position:relative;
-  transition:transform .15s ease,border-color .15s ease;
-}
-.rcard:hover{transform:translate(-2px,-2px);border-color:var(--cyan);box-shadow:4px 4px 0 rgba(95,242,224,.25)}
-.rcard h3{font-size:16px;font-weight:600;color:var(--ink)}
-.rcard .tag{
-  display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--bg-deep);background:var(--cyan);padding:2px 8px;margin-bottom:10px;
-}
-.rcard .tag.pink{background:var(--pink)}
-.rcard .tag.amber{background:var(--amber)}
-.rcard p{color:var(--ink-dim);font-size:14px;margin-top:8px}
-.rcard .meta{margin-top:12px;font-size:12.5px;color:var(--violet)}
-
-/* experience: git log */
-.gitlog{border-left:1px solid var(--panel-edge);margin-left:6px;padding-left:0;list-style:none}
-.commit{position:relative;padding:0 0 30px 30px}
-.commit::before{
-  content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;
-  background:var(--pink);box-shadow:0 0 8px rgba(255,107,179,.8);
-}
-.commit:nth-child(2n)::before{background:var(--cyan);box-shadow:0 0 8px rgba(95,242,224,.8)}
-.hash{color:var(--amber);font-size:13px}
-.cdate{color:var(--ink-dim);font-size:12.5px;margin-left:10px}
-.commit h3{font-size:15px;font-weight:600;margin-top:4px}
-.commit h3 em{font-style:normal;color:var(--violet)}
-.commit p{color:var(--ink-dim);font-size:13.5px;margin-top:4px;max-width:640px}
-
-/* projects: windows */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.pwin{background:var(--bg-deep);border:1px solid var(--panel-edge);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
-.pwin:hover{transform:translateY(-4px);box-shadow:0 14px 34px -14px rgba(255,107,179,.35)}
-.pwin-head{display:flex;align-items:center;gap:8px;background:var(--panel);border-bottom:1px solid var(--panel-edge);padding:8px 12px;font-size:12px;color:var(--ink-dim)}
-.pwin-head .rt{margin-left:auto;font-size:11px}
-.pwin-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
-.pwin h3{font-size:15px;font-weight:600}
-.pwin .award{color:var(--amber);font-size:12px;margin-top:2px}
-.pwin p{color:var(--ink-dim);font-size:13.5px;margin:10px 0 14px;flex:1}
-.stack{display:flex;flex-wrap:wrap;gap:6px}
-.stack span{font-size:11px;color:var(--cyan);border:1px solid rgba(95,242,224,.35);padding:1px 7px}
-
-/* skills / info rows */
-.skillrow{margin-bottom:14px;font-size:14px}
-.skillrow .k{color:var(--pink)}
-.skillrow em{font-style:normal;color:var(--ink)}
-
-/* contact */
-.contact-term{background:var(--bg-deep);border:1px solid var(--panel-edge);border-radius:6px;padding:24px 26px}
-.contact-term .tline{margin-bottom:4px}
-
-/* ---- pixel skyline footer ---- */
-.skyline{
-  position:relative;height:250px;margin-top:70px;overflow:hidden;
-  background:linear-gradient(to bottom,#04050c 0%,#090d1a 38%,#121b36 64%,#232a4e 82%,#03040a 82%);
-}
-.skyline::before{
-  content:"";position:absolute;left:0;right:0;bottom:36px;height:120px;
-  background:radial-gradient(ellipse at 50% 100%,rgba(255,150,90,.22),transparent 65%);
-}
-.skyline svg{position:absolute;bottom:0;left:0;width:100%;height:200px;display:block}
-footer{background:var(--bg-deep);border-top:1px solid var(--panel-edge);padding:20px 0;font-size:12.5px;color:var(--ink-dim)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
-@media(max-width:600px){
-  .term-body{padding:20px 16px}
-  .prompt-id{font-size:18px}
+@media(max-width:820px){
+  .city{font-size:8px}
+  .menu button{padding:8px 0}
 }
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
 
-<header>
-  <div class="topbar">
-    <div class="prompt-id">palak:<span class="path">~</span>$</div>
-    <nav>
-      <a href="#research"><span>./</span>research</a>
-      <a href="#experience"><span>./</span>work.log</a>
-      <a href="#projects"><span>./</span>projects</a>
-      <a href="#contact"><span>./</span>contact.sh</a>
-    </nav>
-  </div>
+<pre class="city" role="img" aria-label="A city skyline at night with a suspension bridge">      <i class="dim">.</i>    <i class="dim">.</i>                  <i class="dim">.</i>                 <i class="dim tw d3">.</i>  <i class="dim">&#x27;</i>                    <i class="dim tw d3">.</i>                  <i class="dim">.</i>     <i class="dim">&#x27;</i>  <i class="lav">.</i>   <i class="lav">.</i>           <i class="lav">&#x27;</i>             <i class="lav">&#x27;</i> <i class="lav">*</i> <i class="dim">&#x27;</i>                                            <i class="lav">.</i>                                  <i class="dim">&#x27;</i>                                                                                       <i class="dim tw d1">.</i>    <i class="lav">.</i>           <i class="dim">*</i>
+                                   <i class="dim">.</i>   <i class="dim tw d2">&#x27;</i>             <i class="lav">.</i>    <i class="lit tw d4">.</i>        <i class="dim tw d1">&#x27;</i>                  <i class="dim tw d1">.</i>       <i class="moon">.oKMKo.</i>                <i class="dim tw d1">.</i>                                                                                 <i class="lav">&#x27;</i>         <i class="dim">.</i>                                     <i class="dim">.</i>   <i class="dim">.</i><i class="dim tw d0">.</i> <i class="moon">.oKMKo.</i>           <i class="dim tw d0">.</i> <i class="dim">*</i>       <i class="lav">&#x27;</i>   <i class="dim">&#x27;</i>                   <i class="dim">..</i>   <i class="dim">.</i>               <i class="dim tw d0">&#x27;</i><i class="dim">.</i>
+                     <i class="dim tw d0">.</i><i class="lav">&#x27;&#x27;</i>           <i class="dim tw d1">.</i>                      <i class="lav b">|</i><i class="dim">.</i>                                <i class="moon">.KMMMMMMMK.</i> <i class="lav">.</i>  <i class="dim tw d2">.</i>                                              <i class="yellow b">oooooo</i>                                     <i class="lav">.</i><i class="dim tw d0">.</i>                 <i class="lit tw d3">.</i>                                <i class="dim">*</i>  <i class="moon">.KMMMMMMMK.</i>        <i class="lav">.</i>                                                  <i class="dim tw d0">.</i>     <i class="dim tw d4">.</i>
+<i class="dim">.</i>                                    <i class="lav">&#x27;</i>        <i class="dim">*</i>  <i class="lit tw d0">.</i>       <i class="lav b">xxx</i>             <i class="dim">*</i> <i class="dim">.</i>               <i class="lav">&#x27;</i><i class="moon">xMMMMMMMMMx</i>             <i class="dim">.</i>                    <i class="dim tw d2">.</i>  <i class="dim tw d2">.</i>           <i class="yellow b">.xxxxxxxx.</i>                   <i class="dim tw d1">*</i>              <i class="lav">*</i>    <i class="dim tw d4">.</i>     <i class="dim">*</i>       <i class="lav">.</i><i class="lav b">|</i>   <i class="lav">*</i>    <i class="dim">*</i>                          <i class="moon">xMMMMMMMMMx</i>        <i class="dim">*</i>   <i class="dim">*</i>
+                <i class="dim">*</i>                           <i class="dim">&#x27;</i>    <i class="yellow b">|</i>   <i class="lav b">.xxxxxxxx.</i>                             <i class="moon">&#x27;KMMMMMMMK&#x27;</i>               <i class="lav">&#x27;</i>                                 <i class="yellow b">KMMMMMMMMK</i>                     <i class="dim">.</i>                               <i class="lav b">xxx</i>                                  <i class="moon">&#x27;KMMMMMMMK&#x27;</i>                                        <i class="dim">.</i>                  <i class="pink b">.ooooo.</i>
+  <i class="lav b">oooooo</i>                            <i class="dim tw d2">&#x27;</i>           <i class="yellow b">xxx</i>  <i class="lav b">KMMMMMMMMK</i>  <i class="dim tw d2">.</i>               <i class="lit tw d2">..</i>           <i class="moon">&#x27;oKMKo&#x27;</i> <i class="dim">&#x27;</i>          <i class="lit tw d1">..</i>    <i class="lav">.</i>                       <i class="dim">&#x27;</i>        <i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i>  <i class="yellow b">MMK</i>                  <i class="lit tw d3">.</i>                               <i class="lav b">.xxxxxx.</i>                 <i class="dim">.</i>   <i class="lit tw d2">..</i>           <i class="moon">&#x27;oKMKo&#x27;</i>       <i class="dim">.</i>   <i class="dim tw d0">.</i><i class="lit tw d3">..</i>                                 <i class="dim">.</i>  <i class="salmon b">.oooooooo.</i> <i class="pink b">KMMMMMK</i>
+<i class="lav b">.xxxxxxxx.</i> <i class="dim">.</i>              <i class="far">....</i><i class="lav b">.ooooooooooo.</i><i class="dim">*</i> <i class="yellow b">.xxxxxx.</i><i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit tw d4">oo</i><i class="lav b">MMK</i>                 <i class="cur">MMMM</i>        <i class="dim">.</i>  <i class="dim">*</i>      <i class="dim">.</i>       <i class="dim">*</i> <i class="cur">MMMM</i>      <i class="dim tw d2">&#x27;</i>       <i class="salmon b">.ooooooooooo.</i> <i class="pink b">.ooooo.</i><i class="dim">.</i><i class="yellow b">KMMMMMMMMK</i>     <i class="dim">&#x27;</i> <i class="dim tw d4">*</i>          <i class="lav b">|</i>       <i class="far">.......</i>                 <i class="lav b">KMMMMMMK</i>                   <i class="lav">*</i><i class="cur">MMMM</i>                    <i class="dim">*</i>       <i class="cur">MMMM</i>                            <i class="dim">.</i>    <i class="dim">.</i> <i class="salmon b">KMMMMMMMMK</i> <i class="pink b">KM</i>  <i class="pink b">MMK</i>
+<i class="lav b">KMMMMMMMMK</i>   <i class="salmon b">ooooooo</i>      <i class="far">::::</i><i class="lav b">KMMMMMMMMMMMK</i><i class="dim tw d4">.</i> <i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i>  <i class="dim">*</i>    <i class="dim">&#x27;</i>         <i class="cur">M</i>  <i class="cur">M</i>                            <i class="cur">M</i>  <i class="cur">M</i>              <i class="salmon b">KMMMMMMMMMMMK</i> <i class="pink b">KMMMMMK</i><i class="far">.</i><i class="yellow b">KM</i>  <i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">MMK</i>             <i class="dim">.</i>   <i class="lav b">xxx</i>      <i class="far">:::::::</i>             <i class="lav">&#x27;</i> <i class="dim">.</i> <i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">K</i>     <i class="dim">*</i>              <i class="cur">M</i>  <i class="cur">M</i>                            <i class="cur">M</i>  <i class="cur">M</i>                 <i class="dim tw d2">.</i>    <i class="far">.......</i><i class="dim">&#x27;</i>     <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">.</i><i class="pink b">KMMMMMK</i><i class="far">.</i>
+<i class="lav b">KM</i>  <i class="lav b">M</i>  <i class="lav b">MMK</i> <i class="salmon b">.xxxxxxxxx.</i><i class="pink b">.ooooo.</i><i class="far">:</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i><i class="lit">oo</i><i class="lav b">M</i><i class="lit">oo</i><i class="lav b">MMK</i>  <i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i>  <i class="yellow b">K</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">MMK</i>             <i class="dim tw d1">*</i>  <i class="cur">.M</i>  <i class="cur">M</i>                            <i class="cur">M</i>  <i class="cur">M</i> <i class="dim">&#x27;</i>            <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">.</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i><i class="yellow b">KMMMMMMMMK</i>      <i class="dim tw d4">&#x27;</i>       <i class="lav b">.xxxxxx.</i>    <i class="far">::</i><i class="lit tw d1">.</i><i class="far">::::</i>                 <i class="lav b">KMMMMMMK</i>         <i class="dim">.</i> <i class="dim tw d4">.</i>       <i class="cur">.M</i>  <i class="cur">M</i>                     <i class="lav">.</i> <i class="lav">*</i> <i class="dim">&#x27;</i>  <i class="cur">M</i>  <i class="cur">M</i><i class="dim">*</i>                     <i class="far">:::::::</i>      <i class="salmon b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i>  <i class="pink b">MMK</i><i class="far">:</i>
+<i class="lav b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMMK</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMMMMMMK</i>  <i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i>               <i class="cur">.</i> <i class="cur">M</i>  <i class="cur">M</i><i class="lit">o</i>                         <i class="cur">..M</i>  <i class="cur">M</i><i class="lit">o</i>             <i class="salmon b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="yellow b">KM</i><i class="lit tw d4">oo</i><i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">MMK</i><i class="far">...</i> <i class="far">.........</i> <i class="lav b">KMMMMMMK</i><i class="far">..</i>  <i class="far">::</i><i class="pink b">|</i><i class="far">::::</i>  <i class="far">..........</i>     <i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">K</i>                  <i class="cur">.</i> <i class="cur">M</i>  <i class="cur">M</i><i class="lit">o</i>                         <i class="cur">..M</i>  <i class="cur">M</i><i class="lit">o</i>               <i class="yellow b">ooooo</i> <i class="far">::</i><i class="pink b">.oooooooo.</i> <i class="salmon b">KM</i><i class="lit tw d2">oo</i><i class="salmon b">M</i>  <i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i>
+<i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i><i class="lit tw d1">oo</i><i class="lav b">MMK</i> <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">M</i>  <i class="salmon b">K</i><i class="pink b">KM</i>  <i class="pink b">MMK</i><i class="far">:</i><i class="lav b">KM</i><i class="lit tw d2">oo</i><i class="lav b">M</i>  <i class="lav b">M</i>  <i class="lav b">MMK</i>  <i class="yellow b">KM</i>  <i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">K</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">MMK</i>             <i class="lit">o</i><i class="cur">.</i><i class="far2">&#x27;</i> <i class="cur">MMMM</i><i class="far2">&#x27;</i><i class="cur">.</i>                       <i class="cur">.</i> <i class="far2">&#x27;</i><i class="cur">MMMM</i> <i class="cur">..</i>           <i class="salmon b">KM</i>  <i class="salmon b">M</i>  <i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i><i class="yellow b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">.ooooooooo.</i><i class="far">:</i> <i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit">oo</i><i class="lav b">K</i><i class="far">::</i>  <i class="far">:</i><i class="pink b">xxx</i><i class="far">:::</i>  <i class="far">::::::::::.....</i><i class="lav b">KMMMMMMK</i>                <i class="lit">o</i><i class="cur">.</i>  <i class="cur">MMMM</i> <i class="cur">.</i>                       <i class="cur">.</i><i class="far2">&#x27;</i> <i class="cur">MMMM</i><i class="far2">&#x27;</i><i class="cur">..</i>           <i class="yellow b">.xxxxxxx.</i><i class="far">:</i><i class="pink b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i>
+<i class="lav b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMMK</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMMMMMMK</i><i class="far">..</i><i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i>          <i class="far">.</i><i class="cur">..</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">.</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i> <i class="cur">..</i>                   <i class="cur">.</i><i class="lit">o</i>  <i class="far2">&#x27;</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">.</i><i class="far2">&#x27;</i><i class="far">.</i><i class="cur">.</i><i class="lit">o</i> <i class="far">......</i>  <i class="salmon b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMMMMMK</i><i class="far">:</i> <i class="lav b">KMMMMMMK</i><i class="pink b">.xxxxxxxxxxx.</i><i class="far">:</i><i class="green b">.ooooooooooo.</i><i class="far">:</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i><i class="lit tw d3">oo</i><i class="lav b">K</i><i class="far">..............</i><i class="cur">..</i> <i class="far2">&#x27;</i>  <i class="cur">M</i>  <i class="cur">M</i><i class="far">..</i><i class="cur">..</i><i class="far">.</i>                  <i class="cur">.</i><i class="lit">o</i> <i class="far2">&#x27;</i> <i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i>  <i class="cur">.</i><i class="lit">o</i>  <i class="far">.......</i><i class="yellow b">KMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">M</i>  <i class="pink b">MMK</i> <i class="salmon b">KM</i>  <i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i>
+<i class="lav b">KM</i>  <i class="lav b">M</i>  <i class="lav b">MMK</i> <i class="salmon b">KM</i>  <i class="salmon b">M</i>  <i class="salmon b">M</i><i class="lit tw d3">oo</i><i class="salmon b">K</i><i class="pink b">KM</i>  <i class="pink b">MMK</i><i class="far">:</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">M</i>  <i class="lav b">MMK</i><i class="far">::</i><i class="yellow b">KM</i>  <i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">K</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">MMK</i> <i class="far">.......</i> <i class="lit">o</i><i class="cur">.</i><i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">:</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i><i class="lit">o</i><i class="cur">.</i>               <i class="cur">..</i> <i class="far2">&#x27;</i>  <i class="far2">&#x27;</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="cur">..</i><i class="far">:::::</i>  <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i>  <i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i><i class="yellow b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">M</i><i class="lit tw d1">oo</i><i class="pink b">M</i><i class="lit">oo</i><i class="pink b">K</i><i class="far">:</i> <i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">K</i><i class="pink b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="green b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMK</i><i class="far">::::::::::::</i><i class="lit">o</i><i class="cur">.</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">..</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">:</i><i class="lit">o</i><i class="cur">.</i> <i class="far">........</i>      <i class="cur">..</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i> <i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i> <i class="cur">..</i><i class="far">:::::::</i><i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">MK</i><i class="far">:</i><i class="pink b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit tw d1">oo</i><i class="pink b">MMK</i><i class="far">:</i>
+<i class="lav b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMMK</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMMMMMMK</i><i class="far">::</i><i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i> <i class="far">:::::</i><i class="cur">...</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">:</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i>  <i class="cur">..</i><i class="lit">o</i>         <i class="cur">..</i><i class="lit">o</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i>  <i class="far2">&#x27;</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i> <i class="far">:</i><i class="cur">.</i><i class="lit">o</i><i class="cur">.</i><i class="far">::</i>  <i class="salmon b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="yellow b">KM</i>  <i class="yellow b">M</i>  <i class="yellow b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMMMMMK</i><i class="far">:</i> <i class="lav b">KMMMMMMK</i><i class="pink b">KM</i>  <i class="pink b">M</i>  <i class="pink b">M</i>  <i class="pink b">MMK</i><i class="far">:</i><i class="green b">KM</i>  <i class="green b">M</i>  <i class="green b">M</i><i class="lit">oo</i><i class="green b">MMK</i><i class="far">:</i><i class="lav b">KM</i>  <i class="lav b">M</i>  <i class="lav b">K</i><i class="far">:::::::::</i><i class="cur">...</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="cur">..</i><i class="lit">o</i><i class="far">::::::</i>   <i class="cur">..</i><i class="lit">o</i> <i class="far">.</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">.</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i>  <i class="far2">&#x27;</i><i class="cur">.</i><i class="lit">o</i><i class="cur">.</i><i class="far">::::</i><i class="yellow b">KMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">M</i><i class="lit">oo</i><i class="pink b">MMK</i> <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i>
+<i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit">oo</i><i class="lav b">MMK</i> <i class="salmon b">KM</i><i class="lit tw d4">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">M</i><i class="lit">oo</i><i class="salmon b">K</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i><i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">MMK</i><i class="far">::</i><i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">K</i><i class="lav b">KM</i><i class="lit">oo</i><i class="lav b">M</i>  <i class="lav b">MMK</i> <i class="far">::</i><i class="cur">..</i><i class="lit">o</i><i class="far2">&#x27;</i><i class="far">:</i> <i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">:</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">..</i><i class="cur">...</i><i class="lit">o</i><i class="cur">...</i><i class="lit">o</i><i class="cur">.</i><i class="far2">&#x27;</i>  <i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i> <i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="cur">..</i><i class="lit">o</i> <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i>  <i class="salmon b">M</i>  <i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit">oo</i><i class="pink b">MMK</i><i class="far">:</i><i class="yellow b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit tw d1">oo</i><i class="pink b">M</i>  <i class="pink b">M</i><i class="lit tw d3">oo</i><i class="pink b">K</i><i class="far">:</i> <i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit">oo</i><i class="lav b">K</i><i class="pink b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="green b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMK</i><i class="far">::::::</i><i class="cur">..</i><i class="lit">o</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i> <i class="far">:</i><i class="far2">&#x27;</i><i class="cur">...</i><i class="lit">o</i><i class="cur">...</i><i class="lit">o</i><i class="cur">.</i><i class="far">..</i><i class="far2">&#x27;</i> <i class="far">:</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="far">:</i><i class="cur">M</i>  <i class="cur">M</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">..</i><i class="far2">&#x27;</i><i class="far">::</i><i class="far2">&#x27;</i><i class="cur">..</i><i class="lit">o</i><i class="far">:</i><i class="yellow b">KM</i><i class="lit">oo</i><i class="yellow b">M</i><i class="lit">oo</i><i class="yellow b">MK</i><i class="far">:</i><i class="pink b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i><i class="lit tw d2">oo</i><i class="pink b">MMK</i><i class="far">:</i>
+<i class="lav b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMMK</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMMMMMMK</i><i class="far">::</i><i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i> <i class="far">::</i><i class="salmon b">MMMMMMMMMMMMMM</i><i class="cur">MMMM</i><i class="salmon b">MMMMMMMMMMMMMMMMMMMMMMMMMMMM</i><i class="cur">MMMM</i><i class="salmon b">MMMMMMMMMMMMM</i> <i class="salmon b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="yellow b">KM</i>  <i class="yellow b">M</i><i class="lit tw d4">oo</i><i class="yellow b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMMMMMK</i><i class="far">:</i> <i class="lav b">KMMMMMMK</i><i class="pink b">KM</i>  <i class="pink b">M</i>  <i class="pink b">M</i>  <i class="pink b">MMK</i><i class="far">:</i><i class="green b">KM</i><i class="lit">oo</i><i class="green b">M</i>  <i class="green b">M</i>  <i class="green b">MMK</i><i class="far">:</i><i class="lav b">KM</i>  <i class="lav b">M</i><i class="lit tw d2">oo</i><i class="lav b">K</i><i class="far">::::::</i><i class="salmon b">MMMMMMMMMMMMMM</i><i class="cur">MMMM</i><i class="salmon b">MMMMMMMMMMMMMMMMMMMMMMMMMMMM</i><i class="cur">MMMM</i><i class="salmon b">MMMMMMMMMMMMM</i><i class="far">:</i><i class="yellow b">KMMMMMMMK</i><i class="far">:</i><i class="pink b">KM</i>  <i class="pink b">M</i><i class="lit">oo</i><i class="pink b">MMK</i> <i class="salmon b">KM</i><i class="lit">oo</i><i class="salmon b">M</i>  <i class="salmon b">MMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i>
+<i class="lav b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMMK</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMMMMMMK</i><i class="far">::</i><i class="yellow b">KMMMMMMK</i><i class="lav b">KMMMMMMMMK</i> <i class="far">:::::::</i>  <i class="far">:::::::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:::::::::</i>  <i class="far">::::::::</i>  <i class="far">:::::::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:::::</i> <i class="far">::::::</i>  <i class="salmon b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i><i class="yellow b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMMMMMK</i><i class="far">:</i> <i class="lav b">KMMMMMMK</i><i class="pink b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="green b">KMMMMMMMMMMMK</i><i class="far">:</i><i class="lav b">KMMMMMMK</i><i class="far">::::::::::::::::::::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">:::::</i>  <i class="far">:::::::::::::</i>  <i class="far">::::::</i><i class="cur">M</i>  <i class="cur">M</i><i class="far">::::::::::::::</i><i class="yellow b">KMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMMMMK</i> <i class="salmon b">KMMMMMMMMK</i><i class="far">:</i><i class="pink b">KMMMMMK</i><i class="far">:</i>
+<i class="lav b2">-</i>  <i class="lav b2">~--</i> <i class="lav b2">~~</i>  <i class="salmon b2">~-~</i> <i class="salmon b2">~=~=~</i>  <i class="pink b2">~</i> <i class="pink b2">=</i>   <i class="pink b2">=</i><i class="far">-</i> <i class="lav b2">~=</i>     <i class="lav b2">=</i>     <i class="far">~</i><i class="yellow b2">~~~=-</i> <i class="yellow b2">-=</i><i class="lav b2">=~~~~=</i> <i class="lav b2">-</i>   <i class="far">-</i>   <i class="far">~</i>  <i class="far">--</i> <i class="far">--</i>   <i class="far">-</i><i class="cur">M</i>  <i class="cur">M</i> <i class="far">~</i>    <i class="far">~</i> <i class="far">~-</i>  <i class="far">-~</i>  <i class="far">~</i> <i class="far">-</i> <i class="far">~--</i> <i class="far">~</i>   <i class="cur">M</i>  <i class="cur">M</i><i class="far">-</i>   <i class="far">-</i> <i class="far">--~-~</i>   <i class="salmon b2">~=</i>  <i class="salmon b2">=</i> <i class="salmon b2">=</i>  <i class="salmon b2">=~</i> <i class="salmon b2">=</i> <i class="pink b2">~=</i> <i class="pink b2">~</i>  <i class="pink b2">=</i><i class="far">-</i> <i class="yellow b2">~-=</i>     <i class="yellow b2">=</i> <i class="pink b2">=~-=-</i> <i class="pink b2">-=</i> <i class="pink b2">~</i> <i class="far">--</i><i class="lav b2">==</i> <i class="lav b2">~~</i> <i class="lav b2">--</i><i class="pink b2">~</i> <i class="pink b2">~</i> <i class="pink b2">=</i> <i class="pink b2">=-~--~</i>    <i class="green b2">-</i>  <i class="green b2">-~~~~~=</i> <i class="far">-</i> <i class="lav b2">-~-</i> <i class="lav b2">=</i> <i class="lav b2">~</i>  <i class="far">--</i>       <i class="far">~--</i> <i class="far">~~</i>  <i class="far">~</i><i class="cur">M</i>  <i class="cur">M</i>  <i class="far">~</i>      <i class="far">~</i>    <i class="far">~--</i>        <i class="far">-</i>  <i class="cur">M</i> <i class="far">-</i><i class="cur">M</i>    <i class="far">~-</i>  <i class="far">-</i> <i class="far">-</i>       <i class="yellow b2">~-~</i> <i class="yellow b2">~</i>  <i class="pink b2">-~</i> <i class="pink b2">-=</i> <i class="pink b2">=</i> <i class="pink b2">~</i><i class="far">~</i><i class="salmon b2">==</i> <i class="salmon b2">=</i>   <i class="salmon b2">=~</i>  <i class="pink b2">~~-~~-</i>
+<i class="lav b2">~</i> <i class="lav b2">=~-</i> <i class="lav b2">-~=</i> <i class="far">-</i><i class="salmon b2">=</i> <i class="salmon b2">-</i>  <i class="salmon b2">-~~-~</i>  <i class="pink b2">~</i> <i class="pink b2">-</i> <i class="pink b2">~</i>  <i class="lav b2">~===</i> <i class="lav b2">~=--</i>     <i class="far">-</i> <i class="yellow b2">=~</i> <i class="yellow b2">=</i>  <i class="yellow b2">~</i> <i class="lav b2">~~</i> <i class="lav b2">-</i> <i class="lav b2">~</i> <i class="lav b2">-</i>    <i class="salmon b2">~=</i> <i class="salmon b2">=-</i> <i class="salmon b2">=~-~</i> <i class="salmon b2">~</i>  <i class="cur b2">=</i>  <i class="cur b2">~</i><i class="salmon b2">~</i> <i class="salmon b2">-</i>    <i class="salmon b2">=</i> <i class="salmon b2">==--</i>      <i class="salmon b2">=</i>  <i class="salmon b2">=</i> <i class="salmon b2">~=~~</i><i class="cur b2">-</i>   <i class="salmon b2">-</i>   <i class="salmon b2">=</i> <i class="salmon b2">-</i> <i class="salmon b2">-~=-~</i> <i class="salmon b2">~</i>  <i class="salmon b2">~</i>   <i class="salmon b2">~~=</i>  <i class="salmon b2">-</i>  <i class="pink b2">-</i>    <i class="pink b2">-</i><i class="far">~</i><i class="yellow b2">-=</i><i class="far">~~</i><i class="yellow b2">~</i> <i class="far">~</i> <i class="yellow b2">~~</i>  <i class="pink b2">=</i> <i class="pink b2">=</i> <i class="pink b2">~~</i>  <i class="pink b2">~~</i>   <i class="lav b2">~</i> <i class="lav b2">=-~~</i>        <i class="pink b2">=</i>  <i class="pink b2">~-=</i>  <i class="green b2">~</i>  <i class="green b2">~</i> <i class="far">~</i><i class="green b2">-</i> <i class="far">~</i>  <i class="green b2">~</i><i class="far">-</i><i class="lav b2">==</i>  <i class="lav b2">-</i><i class="far">~~</i> <i class="far">-</i> <i class="far">-</i>   <i class="salmon b2">=</i> <i class="salmon b2">-</i>  <i class="salmon b2">=</i> <i class="salmon b2">~</i>     <i class="salmon b2">=</i><i class="cur b2">==</i> <i class="cur b2">~</i> <i class="salmon b2">=~</i>  <i class="salmon b2">=~</i> <i class="salmon b2">=</i> <i class="salmon b2">-</i>  <i class="salmon b2">-</i>       <i class="salmon b2">~</i> <i class="salmon b2">~~</i> <i class="salmon b2">~</i> <i class="cur b2">~</i>   <i class="salmon b2">=</i>     <i class="salmon b2">~~~</i> <i class="salmon b2">~-</i> <i class="far">-</i> <i class="yellow b2">-</i> <i class="yellow b2">-</i>  <i class="yellow b2">~</i>    <i class="pink b2">-</i><i class="far">~-</i><i class="pink b2">~</i><i class="far">-</i> <i class="pink b2">-~</i>  <i class="salmon b2">~</i> <i class="far">~</i> <i class="salmon b2">=</i><i class="far">~</i>  <i class="salmon b2">=~</i><i class="far">-</i> <i class="pink b2">===</i> <i class="pink b2">~~</i><i class="far">-</i>
+ <i class="lav b2">~</i> <i class="far">-</i>    <i class="lav b2">~</i>    <i class="far">~-</i><i class="salmon b2">~</i>  <i class="far">~</i> <i class="far">~</i>  <i class="pink b2">~</i>        <i class="far">-</i>        <i class="lav b2">~~</i>     <i class="far">-</i>   <i class="yellow b2">~</i>    <i class="lav b2">~</i><i class="far">~~</i> <i class="lav b2">~</i> <i class="far">-</i>   <i class="cur b2">~</i>  <i class="far">~~</i>     <i class="far">~</i> <i class="far">-</i><i class="cur b2">~</i>       <i class="far">~~</i>   <i class="cur b2">-</i>    <i class="cur b2">~~</i>     <i class="far">~-</i>  <i class="far">~</i> <i class="far">-</i> <i class="far">-</i>   <i class="far">-</i>    <i class="far">~--~</i><i class="cur b2">~</i>    <i class="salmon b2">~</i><i class="far">~</i> <i class="salmon b2">~</i><i class="far">~</i>  <i class="far">-~</i>   <i class="far">~</i> <i class="pink b2">=</i>    <i class="pink b2">~</i>     <i class="yellow b2">~</i>           <i class="far">~-</i>  <i class="far">-</i> <i class="far">-</i> <i class="lav b2">=</i>    <i class="far">~</i> <i class="lav b2">~</i><i class="far">~</i>        <i class="pink b2">==~</i>  <i class="green b2">~</i> <i class="green b2">-</i>        <i class="green b2">~</i>  <i class="lav b2">~</i>  <i class="lav b2">-</i>   <i class="lav b2">-</i> <i class="far">~</i>  <i class="far">~</i>        <i class="far">---</i> <i class="far">~~-</i>  <i class="far">-</i><i class="cur b2">-</i>       <i class="far">~</i>      <i class="far">~</i>   <i class="far">~~</i>   <i class="far">~~-~~</i><i class="cur b2">=</i>      <i class="far">~-</i>   <i class="far">~</i> <i class="cur b2">=~</i><i class="far">-~</i>       <i class="yellow b2">=</i>    <i class="pink b2">--</i> <i class="pink b2">~~</i> <i class="pink b2">~-</i>     <i class="salmon b2">~</i> <i class="salmon b2">=</i>  <i class="salmon b2">~</i>  <i class="pink b2">~</i>  <i class="pink b2">~</i> <i class="pink b2">=</i><i class="far">~</i>
+<i class="far">-</i>  <i class="far">~</i>     <i class="lav b2">~</i><i class="far">-</i>  <i class="far">~</i>  <i class="salmon b2">-</i> <i class="salmon b2">-</i>     <i class="pink b2">-</i><i class="far">~</i> <i class="far">~</i>  <i class="lav b2">=~</i> <i class="lav b2">~</i><i class="far">-</i>  <i class="far">~</i><i class="lav b2">~</i> <i class="lav b2">-</i> <i class="far">-</i>   <i class="yellow b2">~</i>   <i class="yellow b2">~~</i><i class="far">-</i>   <i class="lav b2">-~</i>   <i class="lav b2">~</i> <i class="far">-</i>      <i class="cur b2">=</i> <i class="far">-</i> <i class="far">~~</i> <i class="far">-</i>    <i class="far">~</i><i class="cur b2">~</i><i class="far">-</i> <i class="far">-~</i>     <i class="far">-~</i>     <i class="far">--~</i> <i class="far">-</i>     <i class="far">-</i>    <i class="cur b2">~</i>    <i class="far">--</i> <i class="far">-</i> <i class="far">~</i>     <i class="far">-</i>    <i class="far">~</i>     <i class="salmon b2">=</i><i class="far">~</i><i class="pink b2">~</i>         <i class="far">-</i>  <i class="far">~</i>  <i class="far">~</i>      <i class="pink b2">~</i>     <i class="pink b2">-</i>  <i class="far">~</i>  <i class="far">-</i> <i class="lav b2">~</i>  <i class="far">~</i> <i class="far">-</i>  <i class="far">--</i><i class="pink b2">~</i>    <i class="far">~</i>    <i class="far">--~</i>  <i class="far">-</i>       <i class="far">-</i>  <i class="far">~</i> <i class="lav b2">~</i>   <i class="far">~</i>   <i class="far">--</i> <i class="cur b2">~=</i>  <i class="far">-</i>  <i class="far">~</i>  <i class="cur b2">-</i><i class="far">-</i>     <i class="far">~</i>   <i class="far">~~-</i>  <i class="far">~</i>      <i class="far">~</i> <i class="far">~</i>           <i class="far">-</i>  <i class="far">~</i>  <i class="far">-----~</i>   <i class="yellow b2">-</i>       <i class="far">-</i>  <i class="far">-</i>  <i class="far">-</i>  <i class="pink b2">=</i> <i class="far">-</i> <i class="far">~</i>       <i class="far">-</i> <i class="pink b2">~</i>  <i class="far">-</i></pre>
+<header class="info">
+  <h1>Palak Shah</h1>
+  <p>final-year CS @ Durham, AI safety research</p>
+  <p id="mem"><span class="yellow">Memory</span>: <span id="pct">0%</span></p>
 </header>
 
-<main class="wrap">
-
-  <div class="hero">
-    <div class="sky" aria-hidden="true">
-      <div class="star" style="top:12%;left:8%"></div><div class="star" style="top:22%;left:18%"></div>
-      <div class="star" style="top:9%;left:31%"></div><div class="star" style="top:16%;left:46%"></div>
-      <div class="star" style="top:7%;left:58%"></div><div class="star" style="top:20%;left:69%"></div>
-      <div class="star" style="top:11%;left:81%"></div><div class="star" style="top:25%;left:91%"></div>
-      <div class="cloud" style="top:30%;left:12%;width:70px"></div>
-      <div class="cloud" style="top:38%;left:72%;width:90px"></div>
-      <div class="star" style="top:34%;left:24%"></div><div class="star" style="top:30%;left:52%"></div>
-      <div class="star" style="top:40%;left:88%"></div><div class="star" style="top:5%;left:70%"></div>
-      <div class="moon"></div>
-    </div>
-    <div class="term">
-      <div class="term-head">
-        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-        <span class="term-title">palak@shah — zsh</span>
-      </div>
-      <div class="term-body" id="termBody">
-        <div class="tline"><span class="ps1">palak:~$</span> <span class="cmd">whoami</span></div>
-        <div class="hero-name">PALAK SHAH</div>
-        <div class="hero-sub">final-year computer science @ durham · ai oversight &amp; safety research · class of 2027</div>
-        <div id="termHistory"></div>
-        <div class="tinput-line" id="tinputLine">
-          <span class="ps1">palak:~$</span>
-          <input class="tinput" id="tinput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section id="research">
-    <h2 class="sec-head">research/</h2>
-    <p class="sec-note">// ai safety, mostly oversight</p>
-    <div class="rgrid">
-      <article class="rcard">
-        <span class="tag pink">summer 2026 — present</span>
-        <h3>Algoverse AI Research — AI control &amp; oversight</h3>
-        <p>A mentored research programme with Stanford and Berkeley researchers, on AI control: keeping an untrusted model safe when the only thing you have to check its work is a weaker, trusted one. I built a property-based "wall decomposition" tool. When a test misses sabotaged code, it works out which of two things happened: the test never hit the trigger input, or the spec never pinned the behaviour down so there was nothing to catch. What I keep coming back to is that oversight with no ground truth to check against has a structural ceiling.</p>
-        <div class="meta">Second author on "Weak Testing Complements Monitoring of Untrusted Code", under review at an AAAI-27 workshop · AI safety · LLM evaluation</div>
-      </article>
-      <article class="rcard">
-        <span class="tag">2026 — present</span>
-        <h3>Final-year dissertation — scaling quantum machine learning</h3>
-        <p>My individual project, supervised by Dr Thiru Vasantam. As quantum circuits get bigger they hit "barren plateaus" where training basically stalls, so instead of training the circuit's rotation angles directly, I have a classical neural network generate them. The questions I'm chasing are whether it stays trainable as it scales, and whether the quantum part is actually earning its place.</p>
-        <div class="meta">Quantum ML · PennyLane · in progress</div>
-      </article>
-      <article class="rcard">
-        <span class="tag amber">2025 — 2026</span>
-        <h3>Can quantum computing accelerate the progress of AI?</h3>
-        <p>A project with Dr Sue Black comparing classical and quantum models. I benchmarked support-vector machines with quantum kernels on the Iris dataset to see whether the quantum versions actually buy you anything on small data. Mostly they didn't, which turned out to be the interesting part.</p>
-        <div class="meta">Presented at QCTiP (Oxford) and the BCSWomen Lovelace Colloquium (poster finalist) · accepted at BCUR and ICUR</div>
-      </article>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2 class="sec-head">git log --work</h2>
-    <p class="sec-note">// newest first</p>
-    <ul class="gitlog">
-      <li class="commit">
-        <span class="hash">commit a3f9d2c</span><span class="cdate">Jun 2026 — Aug 2026</span>
-        <h3>Morgan Stanley — <em>Summer Technology Analyst, Markets</em></h3>
-        <p>Built Controllers Companion end to end, a proof-of-concept tool that automates the month-end books-to-records reconciliation behind P&amp;L reporting for the repo and stock-loan desks. I wrote the data handling and the app logic, and added an LLM chatbot so controllers could pull figures and draft commentary in plain English. Demoed it to the controllers and the wider division. React, TypeScript, Scala, Python, SQL.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 7be104f</span><span class="cdate">Feb 2025 — Present</span>
-        <h3>DurHack — <em>Head of Sponsorship</em></h3>
-        <p>Raised £60,000 in sponsorship for Durham's 600+ participant hackathon as Head of Sponsorship, and manage the relationships with the corporate sponsors.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit c58e21a</span><span class="cdate">Apr 2025</span>
-        <h3>Barclays — <em>Spring Intern</em></h3>
-        <p>A week across the technology and markets divisions, with workshops and team projects on markets and fintech infrastructure.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 91d0b3e</span><span class="cdate">Aug 2024 — Sep 2024</span>
-        <h3>Hale Wealth Management — <em>Software Engineer (part-time)</em></h3>
-        <p>Automated the client-communication workflows, which cut projected print and postage costs by about half and saved roughly 12,000 pages of paper a year.</p>
-      </li>
-      <li class="commit">
-        <span class="hash">commit 2f4ac77</span><span class="cdate">Sep 2022 — May 2023</span>
-        <h3>Smart Dental Care — <em>Junior Software Engineer</em></h3>
-        <p>Built a PDF-to-CSV extraction tool that saves about £12,000 a year, and developed and deployed a multi-site website serving 30 practices.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="projects">
-    <h2 class="sec-head">ls projects/</h2>
-    <p class="sec-note">// a few things i've built</p>
-    <div class="pgrid">
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt" style="color:var(--amber)">in progress</span></div>
-        <div class="pwin-body">
-          <h3>Lock-Free SPSC Ring Buffer</h3>
-          <div class="award">C++20 · low-latency systems</div>
-          <p>A way to pass data between two threads about as fast as the hardware allows, the kind of thing a trading system uses to move market data without stalling. It's a header-only, wait-free single-producer/single-consumer queue with no locks, allocation or syscalls on the hot path. I'm still working through the memory ordering, padding out false sharing, and benchmarking the latency percentiles against a std::mutex + std::queue baseline.</p>
-          <div class="stack"><span>C++20</span><span>atomics</span><span>lock-free</span><span>benchmarking</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/Zene8/Basely-connect" rel="noopener">zene8/basely-connect</a></span></div>
-        <div class="pwin-body">
-          <h3>Basely Connect</h3>
-          <div class="award">IC Hacks 26</div>
-          <p>An AI matching engine that scores how well a candidate fits a company, reading their GitHub, CV and personal statement with GPT-4o. Full-stack build with GitHub OAuth, deployed on Vercel.</p>
-          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>GPT-4o</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/rmewse/DurHack-2024" rel="noopener">rmewse/durhack-2024</a></span></div>
-        <div class="pwin-body">
-          <h3>Affirmasaurus</h3>
-          <div class="award">★ 1st place · DurHack 2024 · 600+ competitors</div>
-          <p>A mental-health app we built in 24 hours. It uses facial recognition to pull the user in, movement tracking that feeds into a personality quiz, and an engine that generates a personalised response from the results.</p>
-          <div class="stack"><span>Python</span><span>Computer Vision</span><span>24h build</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/COMP2281/softEng27" rel="noopener">COMP2281/softEng27</a></span></div>
-        <div class="pwin-body">
-          <h3>VR Education Tool</h3>
-          <div class="award">Durham COMP2281 · built for IBM</div>
-          <p>A VR headset app for IBM where you learn a task by doing it. Hand tracking lets you grab and handle objects directly instead of using controllers, and guided anchors and callouts walk you through each step, with video playing in the headset for the explainer parts. I worked on the interaction and object mechanics.</p>
-          <div class="stack"><span>Unity 6</span><span>C#</span><span>OpenXR</span><span>XR Toolkit</span><span>URP</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/pa06lak/Hack-Europe-2026" rel="noopener">pa06lak/hack-europe-2026</a></span></div>
-        <div class="pwin-body">
-          <h3>Orbit</h3>
-          <div class="award">{Tech: Europe} London AI Hackathon · Attio track</div>
-          <p>A voice-first lead engine for real estate. A buyer talks to a voice agent for about 90 seconds and gets a WhatsApp back with matched London listings and a scheduled callback, with nobody stepping in manually. I built the n8n orchestration that triggers, ranks, notifies and logs everything back to Attio.</p>
-          <div class="stack"><span>n8n</span><span>Attio</span><span>Gemini</span><span>TypeScript</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/pa06lak/Project-Stock-Market-Modelling-Application" rel="noopener">pa06lak/stock-market-modelling</a></span></div>
-        <div class="pwin-body">
-          <h3>Stock Market Modelling</h3>
-          <div class="award">A-level Computer Science project · 70/70</div>
-          <p>A Python app that predicts stock prices. It scrapes live market data, cleans and stores it, trains a model on the history, and returns predictions through a simple interface. This was my first proper end-to-end build, with the scraping, data handling, ML and interface all wired together.</p>
-          <div class="stack"><span>Python</span><span>scikit-learn</span><span>web scraping</span><span>SQLite</span></div>
-        </div>
-      </article>
-      <article class="pwin">
-        <div class="pwin-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="rt"><a href="https://github.com/rmewse/Rock-Paper-Scissors-Neural-Network" rel="noopener">rmewse/rps-neural-network</a></span></div>
-        <div class="pwin-body">
-          <h3>Rock Paper Scissors Neural Network</h3>
-          <div class="award">from-scratch ML</div>
-          <p>A neural network that recognises rock, paper and scissors hand gestures from images. I built it to actually train a classifier end to end myself instead of leaning on a library that does it for me.</p>
-          <div class="stack"><span>Python</span><span>neural network</span><span>computer vision</span></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="sec-head">stack.cfg</h2>
-    <div class="skillrow"><span class="k">languages :</span> Python · C · C++ · TypeScript · JavaScript · Scala · SQL</div>
-    <div class="skillrow"><span class="k">ml &amp; quantum :</span> PyTorch · scikit-learn · NumPy · PennyLane · Qiskit · GPT-4o / LLMs</div>
-    <div class="skillrow"><span class="k">web :</span> Next.js · React / React Native · Node.js · PostgreSQL · Prisma</div>
-    <div class="skillrow"><span class="k">systems :</span> C++20 concurrency · lock-free structures · low-latency benchmarking</div>
-  </section>
-
-  <section>
-    <h2 class="sec-head">whoami --full</h2>
-    <div class="skillrow"><span class="k">focus :</span> AI safety, mostly oversight: reference-free evaluation of untrusted models</div>
-    <div class="skillrow"><span class="k">education :</span> <em>Durham University</em> — BSc Computer Science, on track for a First, 2024–2027</div>
-    <div class="skillrow"><span class="k">a-levels :</span> Maths A* · Further Maths A* · Physics A · Computer Science A · EPQ A*</div>
-    <div class="skillrow"><span class="k">honours :</span> SOF International Maths Olympiad Gold · Senior Maths Challenge Gold (UKMT) · SOF National Science Olympiad Gold, Distinction · DurHack 2024 winner</div>
-    <div class="skillrow"><span class="k">awards :</span> Y Combinator AI Startup School scholarship · MLH Hackcon scholarship · Grey College QCTiP award · Algoverse AI Research</div>
-    <div class="skillrow"><span class="k">elsewhere :</span> poker · table tennis (Durham women's) · badminton</div>
-  </section>
-
-  <section id="contact">
-    <h2 class="sec-head">./contact.sh</h2>
-    <div class="contact-term">
-      <div class="tline"><span class="ps1">$</span> <span class="cmd">mail</span> → <a href="mailto:palak.shah956@gmail.com">palak.shah956@gmail.com</a></div>
-      <div class="tline"><span class="ps1">$</span> <span class="cmd">git</span>&nbsp;&nbsp;→ <a href="https://github.com/pa06lak" rel="noopener">github.com/pa06lak</a></div>
-      <div class="tline"><span class="ps1">$</span> <span class="cmd">net</span>&nbsp;&nbsp;→ <a href="https://www.linkedin.com/in/palakshah06/" rel="noopener">linkedin.com/in/palakshah06</a></div>
-    </div>
-  </section>
-
-</main>
-
-<div class="skyline" aria-hidden="true">
-  <svg viewBox="0 0 960 200" preserveAspectRatio="none">
-    <g fill="#0e0b1e">
-      <rect x="0" y="95" width="46" height="65"/><rect x="52" y="70" width="34" height="90"/>
-      <rect x="92" y="110" width="50" height="50"/><rect x="148" y="58" width="26" height="102"/>
-      <rect x="180" y="88" width="44" height="72"/><rect x="230" y="102" width="30" height="58"/>
-      <rect x="266" y="50" width="22" height="110"/><rect x="294" y="80" width="48" height="80"/>
-      <rect x="348" y="106" width="36" height="54"/><rect x="390" y="66" width="30" height="94"/>
-      <rect x="426" y="92" width="52" height="68"/><rect x="484" y="46" width="24" height="114"/>
-      <rect x="514" y="78" width="42" height="82"/><rect x="562" y="100" width="34" height="60"/>
-      <rect x="602" y="62" width="28" height="98"/><rect x="636" y="86" width="50" height="74"/>
-      <rect x="692" y="108" width="32" height="52"/><rect x="730" y="54" width="24" height="106"/>
-      <rect x="760" y="84" width="46" height="76"/><rect x="812" y="98" width="36" height="62"/>
-      <rect x="854" y="68" width="28" height="92"/><rect x="888" y="90" width="72" height="70"/>
-    </g>
-    <g fill="#ffc86b" opacity=".8">
-      <rect x="58" y="80" width="4" height="4"/><rect x="70" y="92" width="4" height="4"/>
-      <rect x="154" y="70" width="4" height="4"/><rect x="160" y="84" width="4" height="4"/>
-      <rect x="272" y="62" width="4" height="4"/><rect x="300" y="90" width="4" height="4"/>
-      <rect x="316" y="102" width="4" height="4"/><rect x="396" y="78" width="4" height="4"/>
-      <rect x="490" y="58" width="4" height="4"/><rect x="496" y="74" width="4" height="4"/>
-      <rect x="522" y="88" width="4" height="4"/><rect x="608" y="74" width="4" height="4"/>
-      <rect x="644" y="96" width="4" height="4"/><rect x="736" y="66" width="4" height="4"/>
-      <rect x="768" y="94" width="4" height="4"/><rect x="860" y="80" width="4" height="4"/>
-    </g>
-    <g fill="#ff6bb3" opacity=".7">
-      <rect x="100" y="120" width="4" height="4"/><rect x="188" y="98" width="4" height="4"/>
-      <rect x="238" y="112" width="4" height="4"/><rect x="356" y="116" width="4" height="4"/>
-      <rect x="434" y="102" width="4" height="4"/><rect x="570" y="110" width="4" height="4"/>
-      <rect x="700" y="118" width="4" height="4"/><rect x="820" y="108" width="4" height="4"/>
-      <rect x="900" y="100" width="4" height="4"/>
-    </g>
-    <!-- suspension bridge -->
-    <path d="M20,156 Q245,74 480,156" fill="none" stroke="#0e0b1e" stroke-width="4"/>
-    <path d="M480,156 Q715,74 940,156" fill="none" stroke="#0e0b1e" stroke-width="4"/>
-    <path d="M20,156 Q245,74 480,156" fill="none" stroke="#ffc86b" stroke-width="2" stroke-dasharray="2 7" opacity=".9"/>
-    <path d="M480,156 Q715,74 940,156" fill="none" stroke="#ffc86b" stroke-width="2" stroke-dasharray="2 7" opacity=".9"/>
-    <g fill="#0e0b1e">
-      <rect x="238" y="86" width="14" height="88"/><rect x="232" y="98" width="26" height="6"/>
-      <rect x="708" y="86" width="14" height="88"/><rect x="702" y="98" width="26" height="6"/>
-      <rect x="0" y="152" width="960" height="6"/>
-    </g>
-    <g fill="#ff8f6b" opacity=".85">
-      <rect x="243" y="80" width="4" height="4"/><rect x="713" y="80" width="4" height="4"/>
-    </g>
-    <!-- water reflections -->
-    <g opacity=".55">
-      <rect x="60" y="170" width="3" height="10" fill="#ffc86b"/><rect x="150" y="178" width="3" height="8" fill="#ff6bb3"/>
-      <rect x="244" y="176" width="3" height="14" fill="#ff8f6b"/><rect x="320" y="182" width="3" height="8" fill="#ffc86b"/>
-      <rect x="410" y="172" width="3" height="10" fill="#ff6bb3"/><rect x="478" y="180" width="3" height="12" fill="#ffd98a"/>
-      <rect x="540" y="174" width="3" height="8" fill="#ffc86b"/><rect x="618" y="184" width="3" height="8" fill="#ff6bb3"/>
-      <rect x="714" y="176" width="3" height="14" fill="#ff8f6b"/><rect x="800" y="170" width="3" height="10" fill="#ffc86b"/>
-      <rect x="880" y="180" width="3" height="8" fill="#ff6bb3"/><rect x="928" y="174" width="3" height="10" fill="#ffd98a"/>
-    </g>
-  </svg>
+<main>
+<div id="ui">
+  <div id="log" role="log"></div>
+  <nav class="menu" aria-label="Commands">
+    <button data-c="research">research</button><button data-c="work">work</button><button data-c="projects">projects</button><button data-c="stack">stack</button><button data-c="whoami">whoami</button><button data-c="contact">contact</button><button data-c="clear">clear</button>
+  </nav>
+  <div class="prompt"><label for="cmd">%&nbsp;</label><div class="field"><input id="cmd" type="text" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type a command"><span class="block" id="block"></span></div></div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Palak Shah</span>
-    <span>durham → everywhere · <span style="color:var(--green)">exit 0</span></span>
-  </div>
-</footer>
+<!-- what each command prints (shown in full if JavaScript is off) -->
+<div id="store">
+
+<section class="out" id="research">
+  <h2>research/</h2>
+  <details class="entry" open>
+    <summary><span class="t">Algoverse: AI control and oversight</span> <span class="when">summer 2026 to now</span></summary>
+    <div class="body">
+      <p>A mentored programme with Stanford and Berkeley researchers, on keeping an untrusted model safe when all you have to check it is a weaker, trusted one. I built a "wall decomposition" tool that works out why a test misses sabotaged code: it never hit the trigger input, or the spec never defined the behaviour to begin with.</p>
+      <p class="meta">Second author, "Weak Testing Complements Monitoring of Untrusted Code", submitted to an AAAI-27 workshop</p>
+    </div>
+  </details>
+  <details class="entry" open>
+    <summary><span class="t">Dissertation: scaling quantum machine learning</span> <span class="when">2026 to now</span></summary>
+    <div class="body">
+      <p>Supervised by Dr Thiru Vasantam. As quantum circuits get bigger they hit "barren plateaus" where training stalls. So I have a classical neural network generate the circuit's rotation angles, and test whether that keeps it trainable as it scales.</p>
+      <p class="meta">PennyLane, in progress</p>
+    </div>
+  </details>
+  <details class="entry" open>
+    <summary><span class="t">Can quantum computing accelerate the progress of AI?</span> <span class="when">2025 to 2026</span></summary>
+    <div class="body">
+      <p>A project with Dr Sue Black comparing classical and quantum SVMs on the Iris dataset, built in Qiskit and run on simulated backends.</p>
+      <p class="meta">Presented at QCTiP (Oxford) and the BCSWomen Lovelace Colloquium (Bath, poster finalist). Accepted at BCUR and ICUR.</p>
+    </div>
+  </details>
+</section>
+
+<section class="out" id="work">
+  <h2>work.log</h2>
+  <details class="entry">
+    <summary><span class="t">Morgan Stanley, Summer Technology Analyst, Markets</span> <span class="when">Jun to Aug 2026</span></summary>
+    <div class="body"><p>Built Controllers Companion end to end, a proof-of-concept tool that automates the month-end books-to-records reconciliation behind P&amp;L reporting for the repo and stock-loan desks. I added an LLM chatbot so controllers could pull figures and draft commentary in plain English, then demoed it to them and the wider division.</p><p class="meta">React, TypeScript, Scala, Python, SQL</p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">DurHack, Head of Sponsorship</span> <span class="when">Feb 2025 to Nov 2026</span></summary>
+    <div class="body"><p>Raised £60,000 for DurHack 2026 as Head of Sponsorship. The year before I was a sponsorship liaison officer and we raised £50,000. It's Durham's hackathon, with 600+ people.</p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Barclays, Spring Intern</span> <span class="when">Apr 2025</span></summary>
+    <div class="body"><p>Workshops and team projects on financial markets and fintech infrastructure, across the technology and markets divisions.</p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Hale Wealth Management, Software Engineer (part-time)</span> <span class="when">Aug to Sep 2024</span></summary>
+    <div class="body"><p>Automated the client-communication workflows, which cut projected print and postage costs by about half and saved roughly 12,000 pages of paper a year.</p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Smart Dental Care, Junior Software Engineer</span> <span class="when">Sep 2022 to May 2023</span></summary>
+    <div class="body"><p>Built a PDF-to-CSV extraction tool that saves about £12,000 a year, and built and deployed a multi-site website for 30 practices.</p></div>
+  </details>
+</section>
+
+<section class="out" id="projects">
+  <h2>projects/</h2>
+  <details class="entry">
+    <summary><span class="t">Lock-Free SPSC Ring Buffer</span> <span class="when">in progress</span></summary>
+    <div class="body"><p>A way to pass data between two threads about as fast as the hardware allows, the kind of thing a trading system uses to move market data without stalling. It's a header-only, wait-free queue with no locks, allocation or syscalls on the hot path. I'm still working through the memory ordering and benchmarking it against a std::mutex + std::queue baseline.</p><p class="meta">C++20, atomics</p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Basely Connect</span> <span class="when">IC Hacks 26</span></summary>
+    <div class="body"><p>Scores how well a candidate fits a company by reading their GitHub, CV and personal statement with GPT-4o. Has GitHub OAuth and is deployed on Vercel.</p><p class="meta">Next.js, TypeScript, PostgreSQL, GPT-4o</p><p><a href="https://github.com/Zene8/Basely-connect" rel="noopener">github.com/Zene8/Basely-connect</a></p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Affirmasaurus</span> <span class="when">1st place, DurHack 2024</span></summary>
+    <div class="body"><p>A mental-health app we built in 24 hours. It uses facial recognition to pull the user in, movement tracking that feeds into a personality quiz, and gives a personalised response from the results.</p><p class="meta">Python, computer vision</p><p><a href="https://github.com/rmewse/DurHack-2024" rel="noopener">github.com/rmewse/DurHack-2024</a></p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">VR Education Tool</span> <span class="when">built for IBM, Durham COMP2281</span></summary>
+    <div class="body"><p>A VR headset app where you learn a task by doing it. Hand tracking lets you grab objects directly instead of using controllers, and callouts walk you through each step. I worked on the interaction and object mechanics.</p><p class="meta">Unity 6, C#, OpenXR</p><p><a href="https://github.com/COMP2281/softEng27" rel="noopener">github.com/COMP2281/softEng27</a></p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Orbit</span> <span class="when">{Tech: Europe} London AI Hackathon, Attio track</span></summary>
+    <div class="body"><p>A buyer talks to a voice agent for about 90 seconds and gets a WhatsApp back with matched London listings and a scheduled callback. I built the n8n workflow that ranks the listings, sends the message and logs everything to Attio.</p><p class="meta">n8n, Attio, Gemini, TypeScript</p><p><a href="https://github.com/pa06lak/Hack-Europe-2026" rel="noopener">github.com/pa06lak/Hack-Europe-2026</a></p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Stock Market Modelling</span> <span class="when">A-level project, 70/70</span></summary>
+    <div class="body"><p>Scrapes market data, cleans and stores it, trains a model on the history and shows its predictions in a simple interface. My first proper end-to-end build.</p><p class="meta">Python, scikit-learn, SQLite</p><p><a href="https://github.com/pa06lak/Project-Stock-Market-Modelling-Application" rel="noopener">github.com/pa06lak/Project-Stock-Market-Modelling-Application</a></p></div>
+  </details>
+  <details class="entry">
+    <summary><span class="t">Rock Paper Scissors Neural Network</span></summary>
+    <div class="body"><p>Recognises rock, paper and scissors hand gestures from images. I built it because I wanted to train a classifier end to end myself.</p><p class="meta">Python, computer vision</p><p><a href="https://github.com/rmewse/Rock-Paper-Scissors-Neural-Network" rel="noopener">github.com/rmewse/Rock-Paper-Scissors-Neural-Network</a></p></div>
+  </details>
+</section>
+
+<section class="out" id="stack">
+  <h2>stack.cfg</h2>
+  <p class="row"><span class="k">Languages</span>: Python, C, C++, TypeScript, JavaScript, Scala, SQL</p>
+  <p class="row"><span class="k">ML and quantum</span>: PyTorch, scikit-learn, NumPy, PennyLane, Qiskit, LLMs</p>
+  <p class="row"><span class="k">Web</span>: Next.js, React, React Native, Node.js, PostgreSQL, Prisma</p>
+  <p class="row"><span class="k">Systems</span>: C++20 concurrency, lock-free structures, low-latency benchmarking</p>
+</section>
+
+<section class="out" id="whoami">
+  <h2>whoami</h2>
+  <p class="row"><span class="k">Focus</span>: AI safety, mostly oversight</p>
+  <p class="row"><span class="k">Education</span>: Durham University, BSc Computer Science, on track for a First (2024 to 2027)</p>
+  <p class="row"><span class="k">Elsewhere</span>: poker, table tennis, badminton</p>
+</section>
+
+<section class="out" id="contact">
+  <h2>contact</h2>
+  <p class="row"><span class="k">Email</span>: <a href="mailto:palak.shah956@gmail.com">palak.shah956@gmail.com</a></p>
+  <p class="row"><span class="k">GitHub</span>: <a href="https://github.com/pa06lak" rel="noopener">github.com/pa06lak</a></p>
+  <p class="row"><span class="k">LinkedIn</span>: <a href="https://www.linkedin.com/in/palakshah06/" rel="noopener">linkedin.com/in/palakshah06</a></p>
+</section>
+
+</div>
+</main>
+
 
 <script>
 (function(){
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const body = document.getElementById('termBody');
-  const inputLine = document.getElementById('tinputLine');
-  const input = document.getElementById('tinput');
-  const history = document.getElementById('termHistory');
+  const $ = id => document.getElementById(id);
+  const log = $('log'), input = $('cmd'), block = $('block');
+  const pages = ['research','work','projects','stack','whoami','contact'];
+  const alias = {about:'whoami', experience:'work', 'work.log':'work', 'stack.cfg':'stack', 'research/':'research', 'projects/':'projects'};
 
-  function activateInput(){ inputLine.classList.add('on'); }
-
-  // ---- boot-typing effect ----
-  if (reduced) {
-    activateInput();
-  } else {
-    const nodes = Array.from(body.children).filter(n => n !== inputLine && n !== history);
-    nodes.forEach(n => { n.style.visibility = 'hidden'; });
-    let i = 0;
-    function reveal(){
-      if (i >= nodes.length) { activateInput(); return; }
-      const n = nodes[i++];
-      n.style.visibility = 'visible';
-      const cmd = n.querySelector('.cmd');
-      if (cmd) {
-        const full = cmd.textContent;
-        cmd.textContent = '';
-        let c = 0;
-        const t = setInterval(() => {
-          cmd.textContent = full.slice(0, ++c);
-          if (c >= full.length) { clearInterval(t); setTimeout(reveal, 160); }
-        }, 42);
-      } else {
-        setTimeout(reveal, n.classList.contains('hero-name') ? 420 : 220);
-      }
-    }
-    setTimeout(reveal, 250);
-  }
-
-  // ---- interactive shell ----
-  function print(html, cls){
-    const d = document.createElement('div');
-    d.className = cls || 'out';
-    d.innerHTML = html;
-    history.appendChild(d);
-  }
-  function echoCmd(c){
-    print('<span class="ps1">palak:~$</span> <span class="cmd">' +
-      c.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span>', 'tline');
-  }
-  function go(id){
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView(reduced ? {} : {behavior:'smooth'});
-  }
-  const commands = {
-    help(){ print('available commands:<br>&nbsp;&nbsp;<b>research</b> — AI oversight, safety &amp; quantum ML<br>&nbsp;&nbsp;<b>work</b> — where i\'ve worked<br>&nbsp;&nbsp;<b>projects</b> — things i\'ve built<br>&nbsp;&nbsp;<b>contact</b> — get in touch<br>&nbsp;&nbsp;<b>whoami</b> · <b>clear</b> · <b>sudo</b>'); },
-    research(){ print('opening research/ …'); go('research'); },
-    work(){ print('reading work.log …'); go('experience'); },
-    projects(){ print('ls projects/ …'); go('projects'); },
-    contact(){ print('running contact.sh …'); go('contact'); },
-    whoami(){ print('palak, final-year cs at durham. i work on ai oversight and safety: can we catch a model\'s harmful actions when we can\'t check its work against a ground truth?'); },
-    clear(){ history.innerHTML = ''; return true; },
-    sudo(){ print('palak is not in the sudoers file. this incident will be reported.'); },
-    ls(){ print('research/&nbsp;&nbsp;work.log&nbsp;&nbsp;projects/&nbsp;&nbsp;stack.cfg&nbsp;&nbsp;contact.sh'); },
-    pwd(){ print('/home/palak'); },
-    poker(){ print('all in.'); },
-    exit(){ print('exit 0 — nice try, this terminal stays open.'); }
+  const say = {
+    help: 'commands: ' + pages.join(', ') + ', all, memory, ls, clear\nclick any line starting with + to open it',
+    ls: 'research/  work.log  projects/  stack.cfg  whoami  contact',
+    pwd: '/Users/palak',
+    sudo: 'palak is not in the sudoers file. This incident will be reported.',
+    poker: 'all in.',
+    exit: 'nice try, this terminal stays open.'
   };
-  input.addEventListener('keydown', function(e){
-    if (e.key !== 'Enter') return;
-    const raw = input.value.trim();
-    input.value = '';
-    if (!raw) return;
-    const cmd = raw.toLowerCase().split(/\s+/)[0];
-    if (commands[cmd]) {
-      if (cmd !== 'clear') echoCmd(raw);
-      commands[cmd]();
-    } else {
-      echoCmd(raw);
-      print(cmd + ': command not found — try <b>help</b>');
+  const past = []; let at = 0;
+
+  function line(text, cls){
+    const p = document.createElement('p');
+    p.className = cls; p.style.whiteSpace = 'pre-wrap'; p.textContent = text;
+    log.appendChild(p); return p;
+  }
+  const seen = new Set();
+  function page(id){
+    seen.add(id);
+    $('pct').textContent = Math.round(seen.size / pages.length * 100) + '%';
+    const n = $(id).cloneNode(true); n.removeAttribute('id'); log.appendChild(n);
+  }
+  function run(raw){
+    raw = raw.trim(); if (!raw) return;
+    past.push(raw); at = past.length;
+    const words = raw.toLowerCase().split(/\s+/);
+    let c = words[0];
+    if ((c === 'cd' || c === 'cat' || c === 'open') && words[1]) c = words[1];
+    if (Object.hasOwn(alias, c)) c = alias[c];
+    if (c === 'clear'){ log.textContent = ''; window.scrollTo(0,0); return; }
+    const top = line('% ' + raw, 'echo');
+    if (pages.includes(c)) page(c);
+    else if (c === 'memory') line(seen.size + ' / ' + pages.length + ' sections opened (' + $('pct').textContent + ')', 'out');
+    else if (c === 'all') pages.forEach(page);
+    else if (Object.hasOwn(say, c)) line(say[c], 'out');
+    else line('zsh: command not found: ' + words[0] + ' (try help)', 'err');
+    top.scrollIntoView({block:'start'});
+  }
+  function caret(){ block.style.left = (input.selectionStart || 0) + 'ch'; }
+
+  document.querySelectorAll('.menu button').forEach(b => b.addEventListener('click', () => run(b.dataset.c)));
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ run(input.value); input.value = ''; }
+    else if (e.key === 'ArrowUp' && at > 0){ e.preventDefault(); input.value = past[--at]; }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); at = Math.min(at + 1, past.length); input.value = past[at] || ''; }
+    else if (e.key === 'Tab' && input.value && !e.shiftKey){
+      const hit = pages.concat('all','clear','help').find(x => x.startsWith(input.value.toLowerCase()));
+      if (hit && hit !== input.value){ e.preventDefault(); input.value = hit; }
     }
-    input.scrollIntoView({block:'nearest'});
+    requestAnimationFrame(caret);
   });
-  body.addEventListener('click', function(e){
-    if (inputLine.classList.contains('on') && window.getSelection().toString() === '') input.focus();
-  });
+  ['input','keyup','click','focus','select'].forEach(ev => input.addEventListener(ev, caret));
+
+  if (matchMedia('(pointer:fine)').matches){
+    input.focus({preventScroll:true});
+    document.addEventListener('click', e => {
+      if (!e.target.closest('a,button,summary') && !String(getSelection())) input.focus({preventScroll:true});
+    });
+  }
+  const h = location.hash.slice(1), start = Object.hasOwn(alias, h) ? alias[h] : h;
+  if (pages.includes(start)) run(start);
 })();
 </script>
 </body>
